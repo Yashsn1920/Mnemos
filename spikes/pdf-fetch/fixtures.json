@@ -1,0 +1,7 @@
+[
+  {"name":"arxiv-text","url":"","expected":"text"},
+  {"name":"100-plus-pages","url":"","expected":"text"},
+  {"name":"403-or-login","url":"","expected":"auth-or-redirect-failure"},
+  {"name":"scanned","url":"","expected":"no-text"},
+  {"name":"oversized","url":"","expected":"size-failure"}
+]
