@@ -1,0 +1,21 @@
+# Python environments and generated files
+.venv/
+__pycache__/
+*.py[cod]
+
+# Node dependencies and browser-extension build output
+node_modules/
+.output/
+.wxt/
+
+# Downloaded model weights and fetched webpage corpus are local-only inputs
+spikes/embed-ext/public/models/
+spikes/retrieval/corpus/
+
+# Generated spike results and local source-input attachments
+spikes/pdf-fetch/results.json
+spikes/youtube/results.json
+/stage0_input_set*.txt
+
+# Local logs
+*.log

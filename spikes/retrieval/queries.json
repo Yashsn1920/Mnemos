@@ -1,0 +1,17 @@
+[
+  {"id":"W01","query":"What are the main causes and effects of climate change?","url_contains":"un.org/en/climatechange","also_expected":["nasa.gov/climate-change"],"provisional":true},
+  {"id":"W02","query":"How does Earth's atmosphere trap heat, according to NASA?","url_contains":"nasa.gov/climate-change","provisional":true},
+  {"id":"W03","query":"What practical steps help protect personal privacy while browsing?","url_contains":"eff.org/issues/privacy","provisional":true},
+  {"id":"W04","query":"Compare Python lists, tuples, and dictionaries, with examples.","url_contains":"docs.python.org/3/tutorial","provisional":true},
+  {"id":"W05","query":"How can pandas identify, remove, or fill missing values?","url_contains":"pandas.pydata.org/docs/getting_started/intro_tutorials","provisional":true},
+  {"id":"W06","query":"Explain supervised versus unsupervised machine learning.","url_contains":"scikit-learn.org/stable/tutorial","provisional":true},
+  {"id":"W07","query":"What is retrieval-augmented generation and why use it?","url_contains":"huggingface.co/docs/transformers","provisional":true,"coverage_note":"PRD input set itself says source coverage is unverified."},
+  {"id":"W08","query":"What cybersecurity risks should small businesses consider?","url_contains":"cisa.gov/topics/cybersecurity-best-practices","also_expected":["owasp.org/www-project-top-ten"],"provisional":true},
+  {"id":"W09","query":"What steps can help build a monthly personal budget?","url_contains":"consumerfinance.gov/consumer-tools","provisional":true},
+  {"id":"W10","query":"How does the immune system respond to a viral infection?","url_contains":"who.int/news-room/fact-sheets","provisional":true,"coverage_note":"Select a specific fact sheet and verify coverage during fixture setup."},
+  {"id":"W11","query":"What are sustainable urban design principles?","url_contains":"nationalgeographic.com","provisional":true,"coverage_note":"Homepage/category is not a deterministic fixture; replace with a verified article URL."},
+  {"id":"W12","query":"How do solar panels convert sunlight to electricity?","url_contains":"britannica.com","provisional":true,"coverage_note":"Homepage is not a deterministic fixture; replace with a verified article URL."},
+  {"id":"W13","query":"What are the differences between HTTP and HTTPS?","url_contains":"cloudflare.com/learning","provisional":true},
+  {"id":"W14","query":"Explain probability and conditional probability for beginners.","url_contains":"khanacademy.org/math","provisional":true},
+  {"id":"W15","query":"What food-safety practices reduce foodborne illness risk?","url_contains":"seriouseats.com","provisional":true,"coverage_note":"Select a relevant article and verify coverage during fixture setup."}
+]

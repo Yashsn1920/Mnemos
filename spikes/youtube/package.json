@@ -1,0 +1,9 @@
+{
+  "name": "mnemos-stage0-youtube-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "collect": "node collect.mjs",
+    "test": "node --test"
+  }
+}

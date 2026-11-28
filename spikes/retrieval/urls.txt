@@ -1,0 +1,32 @@
+# Provisional Stage 0 seed URLs from stage0_input_set(2).txt.
+# They are not confirmed as pages Yash has read or as content-verified fixtures.
+https://www.nasa.gov/
+https://www.nasa.gov/climate-change/
+https://www.who.int/news-room/fact-sheets
+https://www.un.org/en/climatechange
+https://www.bbc.com/news
+https://www.theguardian.com/technology
+https://www.nature.com/
+https://www.scientificamerican.com/
+https://www.mozilla.org/en-US/firefox/
+https://developer.mozilla.org/en-US/docs/Web/JavaScript
+https://docs.python.org/3/tutorial/
+https://pandas.pydata.org/docs/getting_started/intro_tutorials/
+https://pytorch.org/tutorials/
+https://scikit-learn.org/stable/tutorial/index.html
+https://www.tensorflow.org/learn
+https://huggingface.co/docs/transformers/index
+https://www.eff.org/issues/privacy
+https://www.cisa.gov/topics/cybersecurity-best-practices
+https://owasp.org/www-project-top-ten/
+https://www.cloudflare.com/learning/
+https://www.investopedia.com/personal-finance-4427760
+https://www.consumerfinance.gov/consumer-tools/
+https://www.khanacademy.org/math
+https://www.openstax.org/subjects
+https://www.britannica.com/
+https://www.nationalgeographic.com/
+https://www.architecture.org/learn/
+https://www.seriouseats.com/
+https://www.alltrails.com/
+https://www.loc.gov/

@@ -1,0 +1,22 @@
+{
+  "name": "mnemos-stage0-pdf-extension-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "wxt build -b firefox --mv2",
+    "compile": "tsc --noEmit",
+    "lint:firefox": "web-ext lint --source-dir .output/firefox-mv2 --no-input",
+    "precompile": "node scripts/copy-pdf-worker.mjs && wxt prepare",
+    "prebuild": "node scripts/copy-pdf-worker.mjs",
+    "postinstall": "wxt prepare",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.4.394"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "web-ext": "10.8.0",
+    "wxt": "0.21.5"
+  }
+}
