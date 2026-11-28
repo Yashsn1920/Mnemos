@@ -1,7 +1,17 @@
 [
-  {"name":"arxiv-text","url":"","expected":"text"},
-  {"name":"100-plus-pages","url":"","expected":"text"},
-  {"name":"403-or-login","url":"","expected":"auth-or-redirect-failure"},
-  {"name":"scanned","url":"","expected":"no-text"},
-  {"name":"oversized","url":"","expected":"size-failure"}
+  {"id":"PDF01","name":"NASA OIG AI capabilities report","url":"https://www.nasa.gov/wp-content/uploads/2023/07/ig-23-012.pdf","target":"text","status":"unverified"},
+  {"id":"PDF02","name":"ENISA Securing Machine Learning Algorithms","url":"https://www.enisa.europa.eu/sites/default/files/publications/ENISA%20Report%20-%20Securing%20Machine%20Learning%20Algorithms.pdf","target":"text","status":"unverified"},
+  {"id":"PDF03","name":"NASA safety-critical ML paper","url":"https://ntrs.nasa.gov/api/citations/20220011814/downloads/aegpaper_r2.pdf","target":"text","status":"unverified"},
+  {"id":"PDF04","name":"NASA cybersecurity readiness report","url":"https://oig.nasa.gov/wp-content/uploads/2024/02/ig-21-019.pdf","target":"text","status":"unverified"},
+  {"id":"PDF05","name":"NASA data and computing architecture study","url":"https://science.nasa.gov/wp-content/uploads/2024/08/data-and-computing-architecture-study-final-report-aug-2024.pdf","target":"multi-page","status":"unverified"},
+  {"id":"PDF06","name":"NASA FY2024 security evaluation","url":"https://oig.nasa.gov/wp-content/uploads/2024/09/ig-24-019.pdf","target":"text","status":"unverified"},
+  {"id":"PDF07","name":"NASA FY2022 FISMA report","url":"https://oigforms.nasa.gov/docs/IG-23-006.pdf","target":"text","status":"unverified"},
+  {"id":"PDF08","name":"NASA Zero Trust report","url":"https://www.nasa.gov/wp-content/uploads/2025/03/ig-25-004.pdf","target":"text","status":"unverified"},
+  {"id":"PDF09","name":"NASA 2025 management/performance challenges report","url":"https://oig.nasa.gov/wp-content/uploads/2026/01/2025-report-on-nasas-top-management-and-performance-challenges.pdf","target":"text","status":"unverified"},
+  {"id":"PDF10","name":"NASA space nuclear systems report","url":"https://www.nasa.gov/wp-content/uploads/2022/11/nasa-utilization-of-space-nuclear-systems-for-robotic-and-human-exploration-missions.pdf","target":"text","status":"unverified"},
+  {"id":"ARXIV-01","name":"Attention Is All You Need","url":"https://arxiv.org/pdf/1706.03762","target":"arxiv-paper-text","status":"unverified"},
+  {"id":"EDGE-A","name":"HTTP access denied","url":"https://httpbin.org/status/403","target":"verify-403","status":"unverified"},
+  {"id":"EDGE-D","name":"Redirect to HTML response","url":"https://httpbin.org/redirect-to?url=https%3A%2F%2Fexample.com%2F","target":"verify-final-url-and-content-type","status":"unverified"},
+  {"id":"EDGE-B","name":"Scanned/image-only PDF","url":"https://raw.githubusercontent.com/ocrmypdf/OCRmyPDF/2a34c21ee233fde8d5efef845f9afc34ef3aa3c1/tests/resources/c03-29.pdf","target":"verify-no-text","status":"unverified","sourceNote":"OCRmyPDF test resource; README identifies it as a scan of a Project Gutenberg page."},
+  {"id":"EDGE-C","name":"Long PDF by page count","url":"https://www.nasa.gov/wp-content/uploads/2018/09/nasa_systems_engineering_handbook_0.pdf","target":"verify-at-least-100-pages","status":"unverified"}
 ]

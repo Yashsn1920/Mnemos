@@ -14,27 +14,73 @@ function decodeJsonString(value) {
 }
 
 export function extractYouTube(input) {
-  const html = input.html || "";
-  const titleMatch = /"videoDetails":\{"videoId":"[^"]+","title":"((?:[^"\\]|\\.)*)"/.exec(html);
-  const descriptionMatch = /"shortDescription":"((?:[^"\\]|\\.)*)"/.exec(html);
-  const title = titleMatch ? decodeJsonString(titleMatch[1]) : input.title || "";
-  const description = descriptionMatch ? decodeJsonString(descriptionMatch[1]) : input.description || "";
-
-  const chapterRegex = /"chapterRenderer":\{"title":\{"simpleText":"((?:[^"\\]|\\.)*)"\},"timeRangeStartMillis":(\d+)/g;
-  const chapters = [];
-  let match;
-  while ((match = chapterRegex.exec(html))) {
-    chapters.push({ title: decodeJsonString(match[1]), seconds: Number(match[2]) / 1000 });
-  }
-
-  let strategy = "page-chapters";
-  if (!chapters.length) {
-    for (const line of description.split(/\r?\n/)) {
-      const chapter = parseDescriptionTimestampLine(line);
-      if (chapter) chapters.push(chapter);
+  if (input.url) {
+    const url = new URL(input.url);
+    if (url.pathname.startsWith("/shorts/")) {
+      return {
+        title: "",
+        description: "",
+        chapters: [],
+        strategy: "unsupported-short",
+        chapterStrategy: "none",
+      };
     }
-    strategy = chapters.length ? "description-timestamps" : "video-level";
   }
 
-  return { title, description, chapters, strategy };
+  const html = input.html || "";
+  const playerData = input.playerData;
+  const playerMatchesVideo = playerData
+    && (!input.videoId || playerData.videoId === input.videoId);
+
+  if (playerMatchesVideo) {
+    const chapters = Array.isArray(playerData.chapters) ? playerData.chapters : [];
+    return {
+      title: playerData.title || "",
+      description: playerData.description || "",
+      chapters,
+      strategy: "in-page-player",
+      chapterStrategy: chapters.length ? "in-page-player" : "none",
+    };
+  }
+
+  const videoDetails = /"videoDetails":\{"videoId":"([^"]+)","title":"((?:[^"\\]|\\.)*)"/.exec(html);
+  const detailsMatchVideo = videoDetails
+    && (!input.videoId || videoDetails[1] === input.videoId);
+  if (detailsMatchVideo) {
+    const descriptionMatch = /"shortDescription":"((?:[^"\\]|\\.)*)"/.exec(html);
+    const title = decodeJsonString(videoDetails[2]);
+    const description = descriptionMatch ? decodeJsonString(descriptionMatch[1]) : "";
+    const chapters = [];
+    let chapterStrategy = "none";
+    const chapterRegex = /"chapterRenderer":\{"title":\{"simpleText":"((?:[^"\\]|\\.)*)"\},"timeRangeStartMillis":(\d+)/g;
+    let match;
+    while ((match = chapterRegex.exec(html))) {
+      chapters.push({ title: decodeJsonString(match[1]), seconds: Number(match[2]) / 1000 });
+    }
+    if (chapters.length) chapterStrategy = "chapterRenderer";
+
+    if (!chapters.length) {
+      for (const line of description.split(/\r?\n/)) {
+        const chapter = parseDescriptionTimestampLine(line);
+        if (chapter) chapters.push(chapter);
+      }
+      if (chapters.length) chapterStrategy = "description-timestamps";
+    }
+
+    return {
+      title,
+      description,
+      chapters,
+      strategy: "refetched-watch-page",
+      chapterStrategy,
+    };
+  }
+
+  return {
+    title: input.title || "",
+    description: input.description || "",
+    chapters: [],
+    strategy: "dom-fallback",
+    chapterStrategy: "none",
+  };
 }

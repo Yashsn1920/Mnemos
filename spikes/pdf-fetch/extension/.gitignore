@@ -1,0 +1,4 @@
+node_modules/
+.wxt/
+.output/
+public/pdf.worker.mjs

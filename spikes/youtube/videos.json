@@ -1,10 +1,14 @@
 [
-  {"name":"creator-chapters","url":""},
-  {"name":"auto-chapters","url":""},
-  {"name":"no-chapters","url":""},
-  {"name":"description-timestamps","url":""},
-  {"name":"hindi-or-hinglish-title","url":""},
-  {"name":"long-lecture","url":""},
-  {"name":"live-or-premiere","url":""},
-  {"name":"short","url":""}
+  {"id":"YT01","name":"RAG from scratch","type":"chaptered","url":"https://www.youtube.com/watch?v=sVcwVQRHIc8"},
+  {"id":"YT02","name":"RAG coding crash course","type":"chaptered","url":"https://www.youtube.com/watch?v=oZYlrooPgvs"},
+  {"id":"YT03","name":"Pandas tutorial","type":"chaptered","url":"https://www.youtube.com/watch?v=2uvysYbKdjM"},
+  {"id":"YT04","name":"Jupyter Notebook tutorial","type":"chaptered","url":"https://www.youtube.com/watch?v=HW29067qVWk"},
+  {"id":"YT05","name":"Neural networks visual explanation","type":"chaptered","url":"https://www.youtube.com/watch?v=aircAruvnKk"},
+  {"id":"YT06","name":"Python beginner tutorial","type":"long-lecture","url":"https://www.youtube.com/watch?v=rfscVS0vtbw"},
+  {"id":"YT07","name":"CNN/deep-learning introduction","type":"chaptered","url":"https://www.youtube.com/watch?v=zfiSAzpy9NM"},
+  {"id":"YT08","name":"Web scraping with Python","type":"no-chapters","url":"https://www.youtube.com/watch?v=8NOdgjC1988"},
+  {"id":"YT09","name":"Python full course in Hindi","type":"Hindi-content-English-title","url":"https://www.youtube.com/watch?v=zZgF8mvvORg"},
+  {"id":"YT10","name":"NASA live stream","type":"live-stream","url":"https://www.youtube.com/watch?v=M3HKLzjvKPc"},
+  {"id":"YT11","name":"Python short","type":"short","url":"https://www.youtube.com/shorts/7GJq4Ndipdo"},
+  {"id":"YT12","name":"Python course with Hinglish title","type":"Hindi/Hinglish-title","url":"https://www.youtube.com/watch?v=f20z06UJMR8"}
 ]

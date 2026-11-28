@@ -1,0 +1,11 @@
+{
+  "name": "mnemos-stage0-pdf-spike",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:fixtures": "node run.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "5.4.394"
+  }
+}

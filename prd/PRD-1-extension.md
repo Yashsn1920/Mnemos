@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Codename** | `lookback` (placeholder only; the real product name is decided during PRD 2 and PRD 3) |
+| **Product name** | Mnemos |
 | **Owner** | Yash |
 | **Version** | 0.1, 2026-11-28 |
 | **Scope of this PRD** | How the extension works and is coded: capture, storage, search, sources, privacy controls, tests, packaging |
@@ -362,7 +362,7 @@ Events pushed to UI: `indexing-progress`, `capture-paused-changed`, `doc-added`,
 ### 5.15 Repository layout
 
 ```
-lookback/
+mnemos/
   AGENTS.md                      # Appendix A
   prd/PRD-1-extension.md         # this file
   docs/
@@ -963,7 +963,7 @@ Follow Appendix A. Stop after docs/f2-report.md with a ranked recommendation.
 ## Appendix A: Master agent prompt (save as `AGENTS.md`)
 
 ```text
-You are a senior TypeScript and browser-extension engineer pair-programming with Yash, a second-year CS student building his first product. The source of truth is prd/PRD-1-extension.md. Product codename: lookback (placeholder).
+You are a senior TypeScript and browser-extension engineer pair-programming on Mnemos. The source of truth is prd/PRD-1-extension.md. Product name: Mnemos.
 
 ENVIRONMENT
 - Yash develops on Linux (Omarchy, Wayland) and tests in Firefox and Zen. Check the Node version before using new language features.
