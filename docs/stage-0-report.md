@@ -52,4 +52,5 @@ Do not start Stage 1. Stage 0 remains the current gate. Continue with independen
 ## Known issues
 
 - The retrieval placeholder files deliberately contain no synthetic pass evidence.
+- The Python ML dependency install could not complete in the available session on Python 3.14; no claim is made that the retrieval environment is ready.
 - No dependency versions are finalized yet; dependency audit belongs in the Stage 1 foundation and must use exact versions with 14-day publication evidence.
