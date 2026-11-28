@@ -13,6 +13,8 @@ dist/
 
 # Downloaded production model weights
 /public/models/
+/public/onnxruntime/
+/public/pdfjs/
 
 # Local environment files
 .env

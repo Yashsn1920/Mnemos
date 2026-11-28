@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Mnemos</title>
+  </head>
+  <body>
+    <main>
+      <h1>Search Mnemos</h1>
+      <form id="search-form">
+        <label for="query">Describe what you remember</label
+        ><input id="query" name="query" maxlength="500" required /><button
+          type="submit"
+        >
+          Search
+        </button>
+      </form>
+      <p id="status" role="status"></p>
+      <ol id="results"></ol>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

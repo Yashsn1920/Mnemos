@@ -1,16 +1,17 @@
 import { defineConfig } from "wxt";
 
 export default defineConfig({
+  vite: () => ({
+    build: { assetsInlineLimit: 0 },
+  }),
   manifest: {
     name: "Mnemos",
     description: "Find pages you have already seen.",
     version: "0.1.0",
     permissions: [
-      "storage",
       "unlimitedStorage",
       "tabs",
       "idle",
-      "webNavigation",
       "webRequest",
       "http://*/*",
       "https://*/*",
@@ -23,9 +24,13 @@ export default defineConfig({
           required: ["none"],
         },
       },
+      gecko_android: {
+        strict_min_version: "142.0",
+      },
     },
     content_security_policy: {
-      extension_pages: "script-src 'self'; object-src 'self'",
+      extension_pages:
+        "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'",
     },
   },
 });

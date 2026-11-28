@@ -77,13 +77,17 @@ export class JobQueue {
     );
   }
 
-  async claimNext(): Promise<JobRecord | undefined> {
+  async claimNext(type?: JobType): Promise<JobRecord | undefined> {
     const at = this.#now();
     return this.db.transaction("rw", this.db.jobs, async () => {
       const job = await this.db.jobs
         .where("status")
         .equals("queued")
-        .and((candidate) => candidate.nextRunAt <= at)
+        .and(
+          (candidate) =>
+            candidate.nextRunAt <= at &&
+            (type === undefined || candidate.type === type),
+        )
         .sortBy("createdAt")
         .then((jobs) => jobs[0]);
       if (!job) return undefined;

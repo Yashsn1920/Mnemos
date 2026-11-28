@@ -7,8 +7,67 @@ import {
 
 describe("typed messaging", () => {
   const handlers: HandlerMap = {
-    "page/seen": async (request) => ({ accepted: true, docId: request.url }),
-    "debug/list-docs": async () => ({ docs: [] }),
+    "page/config": async () => ({
+      paused: false,
+      capture: {
+        minDwellSeconds: 25,
+        minScrollPercent: 15,
+        minWords: 250,
+        maxWords: 20_000,
+      },
+    }),
+    "page/capture": async (request) => ({ accepted: true, docId: request.url }),
+    "search/lexical": async () => ({ results: [] }),
+    "search/hybrid": async () => ({ results: [] }),
+    "settings/get": async () => ({
+      settings: {
+        id: "main",
+        version: 1,
+        paused: false,
+        capture: {
+          minDwellSeconds: 25,
+          minScrollPercent: 15,
+          minWords: 250,
+          maxWords: 20_000,
+        },
+      },
+    }),
+    "settings/set": async () => ({
+      settings: {
+        id: "main",
+        version: 1,
+        paused: false,
+        capture: {
+          minDwellSeconds: 25,
+          minScrollPercent: 15,
+          minWords: 250,
+          maxWords: 20_000,
+        },
+      },
+    }),
+    "control/get-blocklist": async () => ({ entries: [] }),
+    "control/set-blocklist": async (request) => ({
+      saved: request.entries.length,
+    }),
+    "control/pause-site": async (request) => ({ paused: request.paused }),
+    "control/delete-doc": async () => ({ deleted: true }),
+    "control/delete-domain": async () => ({ deleted: 0 }),
+    "control/delete-all": async () => ({ deleted: true }),
+    "control/export": async () => ({ json: "{}" }),
+    "control/stats": async () => ({
+      docs: 0,
+      chunks: 0,
+      embeddedChunks: 0,
+      unsupportedLocal: 0,
+      byType: {},
+      paused: false,
+    }),
+    "result/open": async () => ({ opened: true }),
+    "index/open-tabs": async () => ({ accepted: 0, skipped: 0 }),
+    "youtube/capture": async (request) => ({
+      accepted: true,
+      docId: request.videoId,
+    }),
   };
 
   it("routes schema-valid messages only from the expected sender", async () => {
@@ -18,11 +77,7 @@ describe("typed messaging", () => {
       "mnemos-id",
     );
     const accepted = await router(
-      {
-        type: "page/seen",
-        title: "Example",
-        url: "https://example.com/article",
-      },
+      { type: "page/config" },
       {
         id: "mnemos-id",
         url: "https://example.com/article",
@@ -31,14 +86,20 @@ describe("typed messaging", () => {
     );
     expect(accepted).toEqual({
       ok: true,
-      data: { accepted: true, docId: "https://example.com/article" },
+      data: {
+        paused: false,
+        capture: {
+          minDwellSeconds: 25,
+          minScrollPercent: 15,
+          minWords: 250,
+          maxWords: 20_000,
+        },
+      },
     });
 
     const forbidden = await router(
       {
-        type: "page/seen",
-        title: "Example",
-        url: "https://example.com/article",
+        type: "page/config",
       },
       { id: "other-extension", url: "https://example.com/article" },
     );
@@ -62,15 +123,27 @@ describe("typed messaging", () => {
       ok: true,
       data: { wrong: true },
     }));
-    await expect(
-      invalidClient.send({ type: "debug/list-docs" }),
-    ).rejects.toThrow("Invalid response");
+    await expect(invalidClient.send({ type: "control/stats" })).rejects.toThrow(
+      "Invalid response",
+    );
     const validClient = createMessageClient(async () => ({
       ok: true,
-      data: { docs: [] },
+      data: {
+        docs: 0,
+        chunks: 0,
+        embeddedChunks: 0,
+        unsupportedLocal: 0,
+        byType: {},
+        paused: false,
+      },
     }));
-    await expect(
-      validClient.send({ type: "debug/list-docs" }),
-    ).resolves.toEqual({ docs: [] });
+    await expect(validClient.send({ type: "control/stats" })).resolves.toEqual({
+      docs: 0,
+      chunks: 0,
+      embeddedChunks: 0,
+      unsupportedLocal: 0,
+      byType: {},
+      paused: false,
+    });
   });
 });

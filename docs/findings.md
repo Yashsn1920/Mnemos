@@ -67,3 +67,9 @@ All F1-F8 from the PRD §4 remain source facts and are not re-tested in this sta
 - Current Google documentation says Chrome offers AI-powered natural-language history search over locally stored page content when enabled, with documented region/language constraints; Gemini in Chrome can also search history under account and sync requirements. This is a competitive overlap and is recorded with sources in `docs/market-notes.md`.
 - The target-browser checks remain open: no successful Zen/Firefox runtime for embeddings or PDFs, no heavy-page scroll/jank or memory measure, and no text-fragment runtime evidence. Zen 1.24.2b is installed; Firefox is not found on PATH. Attempts to run Zen headless did not complete due profile/runtime errors and sandbox restrictions.
 - Owner-owned inputs and market checks are still absent. The provisional retrieval evaluation remains a technical fail and cannot satisfy T0.1 by substituting public seed URLs.
+
+## Stage 5 implementation checks (2026-11-28)
+
+- Mozilla documents that `webRequest.onHeadersReceived` supplies response headers when the listener asks for `responseHeaders`; no `webRequestBlocking` permission is needed for passive observation. This supports the Stage 5 content-type detector. [Mozilla onHeadersReceived documentation](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest/onHeadersReceived).
+- PDF.js documents `getDocument()` returning a loading task with a `promise` and a `destroy()` method. The parser uses this lifecycle with a bundled worker. [PDF.js examples](https://mozilla.github.io/pdf.js/examples/index.html), [PDFDocumentLoadingTask API](https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFDocumentLoadingTask.html).
+- The pinned npm versions are `pdfjs-dist@6.5.438` (published 2026-11-01), `@huggingface/transformers@4.3.2` (2026-10-27), and `onnxruntime-web@1.31.1` (2026-10-26), all older than 14 days at selection.

@@ -1,0 +1,1428 @@
+[
+  {
+    "id": "YT01",
+    "url": "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "sVcwVQRHIc8",
+        "title": "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Overview"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Indexing"
+            },
+            "timeRangeStartMillis": 353000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Retrieval"
+            },
+            "timeRangeStartMillis": 640000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Generation"
+            },
+            "timeRangeStartMillis": 952000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Query Translation (Multi-Query)"
+            },
+            "timeRangeStartMillis": 1334000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Query Translation (RAG Fusion)"
+            },
+            "timeRangeStartMillis": 1700000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Query Translation (Decomposition)"
+            },
+            "timeRangeStartMillis": 2037000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Query Translation (Step Back)"
+            },
+            "timeRangeStartMillis": 2431000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Query Translation (HyDE)"
+            },
+            "timeRangeStartMillis": 2844000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Routing"
+            },
+            "timeRangeStartMillis": 3127000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Query Construction"
+            },
+            "timeRangeStartMillis": 3548000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Indexing (Multi Representation)"
+            },
+            "timeRangeStartMillis": 3905000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Indexing (RAPTOR)"
+            },
+            "timeRangeStartMillis": 4299000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Indexing (ColBERT)"
+            },
+            "timeRangeStartMillis": 4759000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "CRAG"
+            },
+            "timeRangeStartMillis": 5192000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Adaptive RAG"
+            },
+            "timeRangeStartMillis": 6249000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "The future of RAG"
+            },
+            "timeRangeStartMillis": 7922000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Learn RAG From Scratch – Python AI Tutorial from a LangChain Engineer",
+      "chapterCount": 17
+    }
+  },
+  {
+    "id": "YT02",
+    "url": "https://www.youtube.com/watch?v=oZYlrooPgvs",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "oZYlrooPgvs",
+        "title": "Turn Any LLM Into an Expert 📚 RAG Coding Crash Course",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Build a Local RAG Pipeline with Ollama"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Environment Setup (Ollama, LangChain & FAISS)"
+            },
+            "timeRangeStartMillis": 76000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Load PDF Documents for RAG"
+            },
+            "timeRangeStartMillis": 269000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "HubSpot AI Agents Cheat Sheet"
+            },
+            "timeRangeStartMillis": 444000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Chunking Documents for RAG"
+            },
+            "timeRangeStartMillis": 545000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Create Embeddings & Build a FAISS Vector Database"
+            },
+            "timeRangeStartMillis": 678000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Retrieve Relevant Documents with FAISS"
+            },
+            "timeRangeStartMillis": 812000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Connect the Chat Model to Your RAG Pipeline"
+            },
+            "timeRangeStartMillis": 926000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "RAG Best Practices"
+            },
+            "timeRangeStartMillis": 1209000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Add Chat History to a RAG Chatbot"
+            },
+            "timeRangeStartMillis": 1216000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Give Your LLM Model Identity (a System Prompt)"
+            },
+            "timeRangeStartMillis": 1254000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Run RAG on a GPU with Ollama & FAISS"
+            },
+            "timeRangeStartMillis": 1287000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Load a Saved FAISS Vector Database"
+            },
+            "timeRangeStartMillis": 1309000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Hyperparameter Tuning for RAG"
+            },
+            "timeRangeStartMillis": 1327000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Final Thoughts - Is Elrond Guilty?"
+            },
+            "timeRangeStartMillis": 1334000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Turn Any LLM Into an Expert 📚 RAG Coding Crash Course",
+      "chapterCount": 15
+    }
+  },
+  {
+    "id": "YT03",
+    "url": "https://www.youtube.com/watch?v=2uvysYbKdjM",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "2uvysYbKdjM",
+        "title": "Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Video Overview"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Getting Started with Python Pandas | Google Colab"
+            },
+            "timeRangeStartMillis": 71000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Getting Started with Python Pandas | Local Environment Setup (Cloning code, using virtual environment, VS Code)"
+            },
+            "timeRangeStartMillis": 81000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Intro to Dataframes | Creating DataFrames, Index/Columns, Basic Functionality"
+            },
+            "timeRangeStartMillis": 238000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Loading in DataFrames from Files (CSV, Excel, Parquet, etc.)"
+            },
+            "timeRangeStartMillis": 505000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Accessing Data | .head() .tail() .sample()"
+            },
+            "timeRangeStartMillis": 822000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Accessing Data | .loc() .iloc()"
+            },
+            "timeRangeStartMillis": 928000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Setting DataFrame Values w/ loc() & iloc()"
+            },
+            "timeRangeStartMillis": 1160000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Accessing Single Values | .at() .iat()"
+            },
+            "timeRangeStartMillis": 1220000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Accessing Data | Grab Columns, Sort Values, Ascending/Descending"
+            },
+            "timeRangeStartMillis": 1271000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Iterating over a DataFrame (df) with a For Loop | df.iterrows()"
+            },
+            "timeRangeStartMillis": 1381000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Filtering Data | Syntax Options, Numeric Values, Multiple Conditions"
+            },
+            "timeRangeStartMillis": 1452000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Filtering Data | String Operations, Regular Expressions (Regex)"
+            },
+            "timeRangeStartMillis": 1678000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Filtering Data | Query Functions"
+            },
+            "timeRangeStartMillis": 1989000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Adding / Removing Columns | Basics, Conditional Values, Math Operations, Renaming Columns"
+            },
+            "timeRangeStartMillis": 2060000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Adding / Removing Columns | String Operations, Datetime (pd.to_datetime) Operations"
+            },
+            "timeRangeStartMillis": 2500000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Saving our Updated DataFrame (df.to_csv, df.to_excel, df.to_parquet, etc)"
+            },
+            "timeRangeStartMillis": 2798000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Adding / Removing Columns | Using Lambda & Custom Functions w/ .apply()"
+            },
+            "timeRangeStartMillis": 2834000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Merging & Concatenating Data | pd.merge(), pd.concat(), types of joins"
+            },
+            "timeRangeStartMillis": 3042000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Handling Null Values (NaNs) | .fillna() .interpolate() .dropna() .isna() .notna()"
+            },
+            "timeRangeStartMillis": 3513000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Aggregating Data | value_counts()"
+            },
+            "timeRangeStartMillis": 3845000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Aggregating Data | Using Groupby - groupby() .sum() .mean() .agg()"
+            },
+            "timeRangeStartMillis": 3947000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Aggregating Data | Pivot Tables"
+            },
+            "timeRangeStartMillis": 4104000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Groupby combined with Datetime Operations"
+            },
+            "timeRangeStartMillis": 4228000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Advanced Functionality | .shift() .rank() .cumsum() .rolling()"
+            },
+            "timeRangeStartMillis": 4478000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "New Functionality | Pandas 1.0 vs Pandas 2.0 - pyarrow"
+            },
+            "timeRangeStartMillis": 4930000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "New Functionality | GitHub Copilot & OpenAI ChatGPT"
+            },
+            "timeRangeStartMillis": 5129000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "What Next?? | Continuing your Python Pandas Learning…"
+            },
+            "timeRangeStartMillis": 5525000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Complete Python Pandas Data Science Tutorial! (2025 Updated Edition)",
+      "chapterCount": 28
+    }
+  },
+  {
+    "id": "YT04",
+    "url": "https://www.youtube.com/watch?v=HW29067qVWk",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "HW29067qVWk",
+        "title": "Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Introduction"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Why use Jupyter"
+            },
+            "timeRangeStartMillis": 35000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Installing Jupyter"
+            },
+            "timeRangeStartMillis": 163000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Creating a New Notebook"
+            },
+            "timeRangeStartMillis": 248000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Interactive Prompt"
+            },
+            "timeRangeStartMillis": 606000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Adding Markdown"
+            },
+            "timeRangeStartMillis": 790000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Magic Commands"
+            },
+            "timeRangeStartMillis": 961000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Exporting Files"
+            },
+            "timeRangeStartMillis": 1391000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Multiple Kernels"
+            },
+            "timeRangeStartMillis": 1517000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Jupyter Notebook Tutorial: Introduction, Setup, and Walkthrough",
+      "chapterCount": 9
+    }
+  },
+  {
+    "id": "YT05",
+    "url": "https://www.youtube.com/watch?v=aircAruvnKk",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "aircAruvnKk",
+        "title": "But what is a neural network? | Deep learning chapter 1",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Introduction example"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Series preview"
+            },
+            "timeRangeStartMillis": 67000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "What are neurons?"
+            },
+            "timeRangeStartMillis": 162000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Introducing layers"
+            },
+            "timeRangeStartMillis": 215000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Why layers?"
+            },
+            "timeRangeStartMillis": 331000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Edge detection example"
+            },
+            "timeRangeStartMillis": 518000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Counting weights and biases"
+            },
+            "timeRangeStartMillis": 694000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "How learning relates"
+            },
+            "timeRangeStartMillis": 750000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Notation and linear algebra"
+            },
+            "timeRangeStartMillis": 806000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Recap"
+            },
+            "timeRangeStartMillis": 917000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Some final words"
+            },
+            "timeRangeStartMillis": 987000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "ReLU vs Sigmoid"
+            },
+            "timeRangeStartMillis": 1023000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "But what is a neural network? | Deep learning chapter 1",
+      "chapterCount": 12
+    }
+  },
+  {
+    "id": "YT06",
+    "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "rfscVS0vtbw",
+        "title": "Learn Python - Full Course for Beginners [Tutorial]",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Introduction"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Installing Python & PyCharm"
+            },
+            "timeRangeStartMillis": 105000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Setup & Hello World"
+            },
+            "timeRangeStartMillis": 400000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Drawing a Shape"
+            },
+            "timeRangeStartMillis": 623000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Variables & Data Types"
+            },
+            "timeRangeStartMillis": 906000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Working With Strings"
+            },
+            "timeRangeStartMillis": 1623000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Working With Numbers"
+            },
+            "timeRangeStartMillis": 2298000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Getting Input From Users"
+            },
+            "timeRangeStartMillis": 2906000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Building a Basic Calculator"
+            },
+            "timeRangeStartMillis": 3157000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Mad Libs Game"
+            },
+            "timeRangeStartMillis": 3507000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Lists"
+            },
+            "timeRangeStartMillis": 3790000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "List Functions"
+            },
+            "timeRangeStartMillis": 4244000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Tuples"
+            },
+            "timeRangeStartMillis": 4737000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Functions"
+            },
+            "timeRangeStartMillis": 5055000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Return Statement"
+            },
+            "timeRangeStartMillis": 5651000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "If Statements"
+            },
+            "timeRangeStartMillis": 6006000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "If Statements & Comparisons"
+            },
+            "timeRangeStartMillis": 6847000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Building a better Calculator"
+            },
+            "timeRangeStartMillis": 7237000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Dictionaries"
+            },
+            "timeRangeStartMillis": 7637000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "While Loop"
+            },
+            "timeRangeStartMillis": 8053000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Building a Guessing Game"
+            },
+            "timeRangeStartMillis": 8421000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "For Loops"
+            },
+            "timeRangeStartMillis": 9164000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Exponent Function"
+            },
+            "timeRangeStartMillis": 9680000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "2D Lists & Nested Loops"
+            },
+            "timeRangeStartMillis": 10033000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Building a Translator"
+            },
+            "timeRangeStartMillis": 10361000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Comments"
+            },
+            "timeRangeStartMillis": 10818000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Try / Except"
+            },
+            "timeRangeStartMillis": 11057000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Reading Files"
+            },
+            "timeRangeStartMillis": 11561000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Writing to Files"
+            },
+            "timeRangeStartMillis": 12086000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Modules & Pip"
+            },
+            "timeRangeStartMillis": 12493000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Classes & Objects"
+            },
+            "timeRangeStartMillis": 13436000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Building a Multiple Choice Quiz"
+            },
+            "timeRangeStartMillis": 14257000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Object Functions"
+            },
+            "timeRangeStartMillis": 14908000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Inheritance"
+            },
+            "timeRangeStartMillis": 15157000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Python Interpreter"
+            },
+            "timeRangeStartMillis": 15643000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Learn Python - Full Course for Beginners [Tutorial]",
+      "chapterCount": 35
+    }
+  },
+  {
+    "id": "YT07",
+    "url": "https://www.youtube.com/watch?v=zfiSAzpy9NM",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "zfiSAzpy9NM",
+        "title": "Simple explanation of convolutional neural network | Deep Learning Tutorial 23 (Tensorflow & Python)",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Why do we need CNNs?"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Limitations of ANNs"
+            },
+            "timeRangeStartMillis": 74159
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Human vision and CNNs"
+            },
+            "timeRangeStartMillis": 214000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "The convolution operation"
+            },
+            "timeRangeStartMillis": 332730
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Feature maps and layers"
+            },
+            "timeRangeStartMillis": 505319
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Activation with ReLU"
+            },
+            "timeRangeStartMillis": 762440
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Pooling layers"
+            },
+            "timeRangeStartMillis": 833925
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Complete CNN architecture"
+            },
+            "timeRangeStartMillis": 1005557
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Training and summary"
+            },
+            "timeRangeStartMillis": 1204455
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Simple explanation of convolutional neural network | Deep Learning Tutorial 23 (Tensorflow & Python)",
+      "chapterCount": 9
+    }
+  },
+  {
+    "id": "YT08",
+    "url": "https://www.youtube.com/watch?v=8NOdgjC1988",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "8NOdgjC1988",
+        "title": "Fetching data using Web Scraping | Day 18 | 100 Days of Machine Learning",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": []
+    },
+    "expected": {
+      "title": "Fetching data using Web Scraping | Day 18 | 100 Days of Machine Learning",
+      "chapterCount": 0
+    }
+  },
+  {
+    "id": "YT09",
+    "url": "https://www.youtube.com/watch?v=zZgF8mvvORg",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "zZgF8mvvORg",
+        "title": "Python Full Course in Hindi 2026 | Beginner to Advanced Python Masterclass",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": [
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Intro"
+            },
+            "timeRangeStartMillis": 0
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Python Introduction and Installation"
+            },
+            "timeRangeStartMillis": 284000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Python Comments and Variables"
+            },
+            "timeRangeStartMillis": 2391000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Python Data Types"
+            },
+            "timeRangeStartMillis": 4299000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "All About Operators in Python"
+            },
+            "timeRangeStartMillis": 5937000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Input, Typecasting & Basic Calculations"
+            },
+            "timeRangeStartMillis": 7082000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Strings, Indexing and Slicing"
+            },
+            "timeRangeStartMillis": 8793000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "String Methods"
+            },
+            "timeRangeStartMillis": 9853000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "IF–ELSE Conditions"
+            },
+            "timeRangeStartMillis": 11519000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Nested IF & Multiple Conditions"
+            },
+            "timeRangeStartMillis": 12619000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Assignment on Nested IF"
+            },
+            "timeRangeStartMillis": 13584000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "For Loop"
+            },
+            "timeRangeStartMillis": 14048000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "While Loop"
+            },
+            "timeRangeStartMillis": 15624000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Lists in Python"
+            },
+            "timeRangeStartMillis": 17350000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Tuples in Python"
+            },
+            "timeRangeStartMillis": 18163000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Dictionaries in Python"
+            },
+            "timeRangeStartMillis": 18971000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Sets in Python"
+            },
+            "timeRangeStartMillis": 19697000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Range & Loops"
+            },
+            "timeRangeStartMillis": 20600000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Functions in Python"
+            },
+            "timeRangeStartMillis": 20602000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "String, List & Number Functions"
+            },
+            "timeRangeStartMillis": 21533000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "File Handling"
+            },
+            "timeRangeStartMillis": 23049000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Reading CSV Files"
+            },
+            "timeRangeStartMillis": 24530000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Writing Cleaned Data to CSV"
+            },
+            "timeRangeStartMillis": 26493000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "NumPy Arrays & Data Cleaning"
+            },
+            "timeRangeStartMillis": 27274000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "All About Pandas Library for Data Analysis"
+            },
+            "timeRangeStartMillis": 28930000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "GroupBy, Filtering & Sorting (Advanced Pandas)"
+            },
+            "timeRangeStartMillis": 32013000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "AI-Enabled Python for Data Analysis"
+            },
+            "timeRangeStartMillis": 33212000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "AI-Generated Pipeline Automation"
+            },
+            "timeRangeStartMillis": 34192000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Automation Using AI"
+            },
+            "timeRangeStartMillis": 35387000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "GUI-Based Automation Using AI"
+            },
+            "timeRangeStartMillis": 35915000
+          }
+        },
+        {
+          "chapterRenderer": {
+            "title": {
+              "simpleText": "Data Analysis Project Using AI"
+            },
+            "timeRangeStartMillis": 36679000
+          }
+        }
+      ]
+    },
+    "expected": {
+      "title": "Python Full Course in Hindi 2026 | Beginner to Advanced Python Masterclass",
+      "chapterCount": 31
+    }
+  },
+  {
+    "id": "YT10",
+    "url": "https://www.youtube.com/watch?v=M3HKLzjvKPc",
+    "playerData": {
+      "videoDetails": {
+        "videoId": "M3HKLzjvKPc",
+        "title": "Live Video from the International Space Station (Official NASA Stream)",
+        "author": "",
+        "shortDescription": ""
+      },
+      "chapters": []
+    },
+    "expected": {
+      "title": "Live Video from the International Space Station (Official NASA Stream)",
+      "chapterCount": 0
+    }
+  }
+]
