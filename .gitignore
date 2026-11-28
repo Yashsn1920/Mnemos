@@ -32,3 +32,5 @@ spikes/youtube/results.json
 
 # Local logs
 *.log
+
+/dist/
