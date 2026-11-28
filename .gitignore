@@ -7,6 +7,17 @@ __pycache__/
 node_modules/
 .output/
 .wxt/
+coverage/
+dist/
+*.tsbuildinfo
+
+# Downloaded production model weights
+/public/models/
+
+# Local environment files
+.env
+.env.*
+!.env.example
 
 # Downloaded model weights and fetched webpage corpus are local-only inputs
 spikes/embed-ext/public/models/

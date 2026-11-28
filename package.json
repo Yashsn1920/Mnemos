@@ -1,0 +1,38 @@
+{
+  "name": "mnemos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt -b firefox --mv2",
+    "build": "wxt build -b firefox --mv2",
+    "lint": "eslint entrypoints src tests wxt.config.ts --max-warnings 0",
+    "format:check": "prettier --check README.md AGENTS.md docs/findings.md docs/market-notes.md docs/stage-0-plan.md docs/stage-0-report.md docs/stage-1-plan.md docs/stage-1-report.md docs/permissions.md docs/decisions/dependencies.md entrypoints src tests scripts/fetch-model.mjs package.json package-lock.json tsconfig.json vitest.config.ts wxt.config.ts eslint.config.js .prettierrc.json .github/workflows/ci.yml",
+    "pretypecheck": "wxt prepare",
+    "typecheck": "tsc --noEmit",
+    "pretest": "wxt prepare",
+    "test": "vitest run",
+    "web-ext:lint": "web-ext lint --source-dir .output/firefox-mv2 --no-input",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run web-ext:lint",
+    "fetch:model": "bash scripts/fetch-model.sh"
+  },
+  "dependencies": {
+    "dexie": "4.2.1",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "eslint": "9.39.5",
+    "fake-indexeddb": "6.2.4",
+    "prettier": "3.5.3",
+    "typescript": "5.8.3",
+    "typescript-eslint": "8.26.1",
+    "vitest": "4.1.12",
+    "web-ext": "10.8.0",
+    "wxt": "0.21.5"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "11.0.1"
+    }
+  }
+}

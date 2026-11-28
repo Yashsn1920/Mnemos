@@ -6,14 +6,14 @@ Stage 0 is not complete and does not authorize Stage 1. The supplied retrieval U
 
 ## Pass/fail table
 
-| Task | Status | Evidence / blocker |
-|---|---|---|
-| T0.1 Retrieval | TECHNICAL GATE FAIL; acceptance not established | Corrected page-level fusion and full-list MRR evaluated the available 26 of 30 provisional pages. Hybrid hit@5 was 9/13 scorable queries (MRR 0.6024); two expected pages were absent. Corpus and query provenance/coverage remain provisional. Details below. |
-| T0.2 Embeddings | PARTIAL | 20-text cosine check passed (minimum 0.99604); 200 synthetic chunks measured 3.37 chunks/s; offline browser test succeeded after bundling ONNX MJS/WASM. Heavy-page jank and target Firefox/Zen runtime, CSP, and memory checks remain. |
-| T0.3 PDF fetch/parse | PARTIAL | Node-based tests parsed arXiv and 297-page PDFs, flagged a scanned PDF as `no-text`, and rejected HTTP 403 and an HTML redirect. The separate WXT Firefox MV2 extension spike passed four guard tests, TypeScript checking, build, and lint with zero errors; live browser runtime acceptance remains unverified. |
-| T0.4 YouTube breadth | PARTIAL | Eleven non-Short fixtures returned titles and descriptions; the Short was explicitly rejected. Real description-timestamps-only and specifically identified auto-chapter cases remain unverified. |
-| T0.5 Platform decisions | INCOMPLETE | ADR-001 through ADR-004 exist. Firefox/Zen text-fragment behavior and remaining target-browser checks are unverified. |
-| T0.6 Market re-check | BLOCKED ON HUMAN | iLinkVault install/query testing, Memex negative-review review, Chrome native-history check, and the human go/no-go are outstanding. |
+| Task                    | Status                                          | Evidence / blocker                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| T0.1 Retrieval          | TECHNICAL GATE FAIL; acceptance not established | Corrected page-level fusion and full-list MRR evaluated the available 26 of 30 provisional pages. Hybrid hit@5 was 9/13 scorable queries (MRR 0.6024); two expected pages were absent. Corpus and query provenance/coverage remain provisional. Details below.                                                                                                           |
+| T0.2 Embeddings         | PARTIAL                                         | 20-text cosine check passed (minimum 0.99604); 200 synthetic chunks measured 3.37 chunks/s; offline browser test succeeded after bundling ONNX MJS/WASM. Heavy-page jank and target Firefox/Zen runtime, CSP, and memory checks remain.                                                                                                                                  |
+| T0.3 PDF fetch/parse    | PARTIAL                                         | Node-based tests parsed arXiv and 297-page PDFs, flagged a scanned PDF as `no-text`, and rejected HTTP 403 and an HTML redirect. The separate WXT Firefox MV2 extension spike passed four guard tests, TypeScript checking, build, and lint with zero errors; live browser runtime acceptance remains unverified.                                                        |
+| T0.4 YouTube breadth    | PARTIAL                                         | Eleven non-Short fixtures returned titles and descriptions; the Short was explicitly rejected. Real description-timestamps-only and specifically identified auto-chapter cases remain unverified.                                                                                                                                                                        |
+| T0.5 Platform decisions | PARTIAL                                         | ADR-001 through ADR-004 exist. Current Mozilla docs were reviewed; exact AMO acceptance, target-browser worker/CSP behavior, and Firefox/Zen text-fragment runtime behavior remain unverified.                                                                                                                                                                           |
+| T0.6 Market re-check    | PARTIAL; owner checks outstanding               | Public product pages and current Google documentation were reviewed. Chrome now documents AI-powered natural-language history search in supported configurations, a material competitive overlap. iLinkVault hands-on queries, the intended Memex product's negative reviews, Chrome availability in Yash's profile/region, and the owner's go/no-go remain outstanding. |
 
 ## Measured environment
 
@@ -33,30 +33,30 @@ The supplied input set contains 30 candidate URLs and 15 provisional query-to-so
 
 The T0.1 harness now pins Python dependencies and the model revision, defaults to offline model loading, prints JSON results per query and a summary, validates that every expected-source fragment maps to exactly one supplied URL, and reports missing corpus pages. It chunks at 180 words with 40 overlap and title prefix, uses `BAAI/bge-small-en-v1.5` revision `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a` with the PRD query prefix, ranks pages by their best chunk score for dense and BM25, and performs RRF over each system's top 50 pages (k=60). MRR uses the first relevant page across the complete page ranking, not just top five.
 
-| Metric | Hybrid | Dense | BM25 |
-|---|---:|---:|---:|
-| hit@5 | 9/13 scorable | 10/13 scorable | 7/13 scorable |
-| MRR (full page ranking) | 0.6024 | 0.6901 | 0.5838 |
+| Metric                  |        Hybrid |          Dense |          BM25 |
+| ----------------------- | ------------: | -------------: | ------------: |
+| hit@5                   | 9/13 scorable | 10/13 scorable | 7/13 scorable |
+| MRR (full page ranking) |        0.6024 |         0.6901 |        0.5838 |
 
 Only 26 corpus pages are present for 30 seed URLs. The four absent seed captures are URLs 007, 014, 017 and 019; W03 (EFF) and W06 (scikit-learn) have no expected page in the corpus and are marked unscorable, not counted as retrieval misses. W08 remains scorable via its CISA expected page, while its OWASP alternative is absent. MRR and hit@5 therefore use 13 queries and the gate cannot be counted as a pass. For the 13 scorable queries, the hybrid first-relevant page ranks were:
 
 | Query | Hybrid rank | Dense rank | BM25 rank |
-|---|---:|---:|---:|
-| W01 | 1 | 1 | 1 |
-| W02 | 1 | 1 | 1 |
-| W03 | — | — | — |
-| W04 | 1 | 1 | 1 |
-| W05 | 1 | 1 | 1 |
-| W06 | — | — | — |
-| W07 | 1 | 1 | 1 |
-| W08 | 1 | 1 | 1 |
-| W09 | 4 | 2 | 11 |
-| W10 | 11 | 1 | 24 |
-| W11 | 6 | 6 | 6 |
-| W12 | 12 | 17 | 8 |
-| W13 | 1 | 1 | 1 |
-| W14 | 25 | 22 | 25 |
-| W15 | 5 | 5 | 8 |
+| ----- | ----------: | ---------: | --------: |
+| W01   |           1 |          1 |         1 |
+| W02   |           1 |          1 |         1 |
+| W03   |           — |          — |         — |
+| W04   |           1 |          1 |         1 |
+| W05   |           1 |          1 |         1 |
+| W06   |           — |          — |         — |
+| W07   |           1 |          1 |         1 |
+| W08   |           1 |          1 |         1 |
+| W09   |           4 |          2 |        11 |
+| W10   |          11 |          1 |        24 |
+| W11   |           6 |          6 |         6 |
+| W12   |          12 |         17 |         8 |
+| W13   |           1 |          1 |         1 |
+| W14   |          25 |         22 |        25 |
+| W15   |           5 |          5 |         8 |
 
 The technical gate is **not passed**: fewer than 30 pages are captured, hybrid has fewer than 10 relevant pages in the top five, dense has more hit@5 than hybrid, and two queries have no indexed expected source. Acceptance remains unvalidated regardless of these provisional technical scores.
 
@@ -101,5 +101,19 @@ Do not proceed to Stage 1 until the PRD's gate is resolved. Required user-owned 
 2. Human market checks: install iLinkVault and run 5–10 vague queries; review Memex negative reviews; check Chrome's native history search.
 3. Firefox/Zen text-fragment behavior and any target-browser checks not covered by the remaining spike work.
 4. An explicit human go/no-go based on the completed report.
+
+## Continuation verification (2026-11-28)
+
+- Retrieval unit tests: 4 passed.
+- YouTube test suite: passed (6 assertions in the test file).
+- PDF extension: tests passed; TypeScript compile passed; Firefox MV2 build passed (2.55 MB); `web-ext lint` reported 0 errors and 13 warnings.
+- Embedding extension: TypeScript compile passed; Firefox MV2 build passed (57.66 MB including the ignored local model); `web-ext lint` reported 0 errors and 5 warnings.
+- The warnings include the configured Firefox minimum-version checks and pdf.js/ONNX bundled-code lint findings. They are recorded, not suppressed.
+- Zen headless did not produce a usable runtime result in this environment (profile/runtime errors); Firefox is not installed on PATH. No successful Firefox/Zen text-fragment, embedding, PDF, CSP/WASM, memory, or heavy-page jank check is claimed.
+- Current public market review is recorded in `docs/market-notes.md`. Google documents AI-powered natural-language Chrome history search using locally saved page contents when enabled, plus a Gemini-in-Chrome history-search path with account and sync requirements. This changes the competitive assessment but does not satisfy the required hands-on comparison.
+
+### Final Stage 0 disposition: NO-GO / INCOMPLETE
+
+The retrieval gate fails on the available provisional data (9/13 hybrid hit@5; dense scores higher at 10/13), and none of the supplied pages/queries establish the required owner reading and memory-query provenance. Browser-runtime criteria and owner market checks remain outstanding. Stage 1 is not authorized by this report. Remaining owner actions are the authentic corpus and queries, hands-on competitor checks, target-browser/runtime verification, and explicit go/no-go.
 
 The supplied candidate URLs, third-party PDF fixtures, and public YouTube URLs are not represented as the user's own browsing or reading history.

@@ -58,3 +58,12 @@ All F1-F8 from the PRD §4 remain source facts and are not re-tested in this sta
 - Browser runtime behavior of the PDF extension spike.
 - YouTube's missing edge-case videos.
 - Market comparison requires the human iLinkVault/Memex/Chrome checks.
+
+## Stage 0 continuation checks (2026-11-28)
+
+- Re-ran retrieval unit tests: 4 passed. Re-ran YouTube tests: 1 suite passed (6 assertions inside the suite). Re-ran the PDF extension tests, TypeScript compilation, and Firefox MV2 build successfully. PDF `web-ext lint`: 0 errors, 13 warnings. Re-ran embedding TypeScript compilation and Firefox MV2 build; embedding `web-ext lint`: 0 errors, 5 warnings. Warnings are documented in the stage report; no warning was suppressed.
+- Reviewed current Mozilla Extension Workshop documentation. It documents Firefox MV2/MV3 distribution paths, MV2 host permissions in `permissions`, and event-driven background pages for Firefox; current details do not establish this spike's exact AMO acceptance or persistence/runtime behavior. Sources: [Distribute Manifest V2 and V3 extensions](https://extensionworkshop.com/documentation/publish/distribute-manifest-versions/), [Manifest V3 migration guide](https://extensionworkshop.com/documentation/develop/manifest-v3-migration-guide/).
+- `Document.fragmentDirective` is documented by MDN as the feature-detection interface for text fragments. A Zen headless attempt was blocked by runtime/profile errors in this environment, so Firefox/Zen support was not claimed as experimentally verified. Source: [MDN FragmentDirective](https://developer.mozilla.org/en-US/docs/Web/API/FragmentDirective).
+- Current Google documentation says Chrome offers AI-powered natural-language history search over locally stored page content when enabled, with documented region/language constraints; Gemini in Chrome can also search history under account and sync requirements. This is a competitive overlap and is recorded with sources in `docs/market-notes.md`.
+- The target-browser checks remain open: no successful Zen/Firefox runtime for embeddings or PDFs, no heavy-page scroll/jank or memory measure, and no text-fragment runtime evidence. Zen 1.24.2b is installed; Firefox is not found on PATH. Attempts to run Zen headless did not complete due profile/runtime errors and sandbox restrictions.
+- Owner-owned inputs and market checks are still absent. The provisional retrieval evaluation remains a technical fail and cannot satisfy T0.1 by substituting public seed URLs.

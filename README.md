@@ -1,64 +1,67 @@
 # Mnemos
 
-**A local-first browser extension concept for finding things you have already seen online.**
+**A local-first browser extension for finding things you have already seen online.**
 
-Mnemos is intended to help people search their own browsing history by meaning, including saved web pages, online PDFs, and YouTube videos. The product is currently in **Stage 0: validation**. This repository does **not** yet contain an installable Mnemos extension.
+Mnemos is being built to search a user's own browsing history by meaning, including web pages, online PDFs, and YouTube videos.
 
 ## Project status
 
-Stage 0 is **NO-GO / INCOMPLETE**. The current retrieval experiment used provisional URLs and queries, not a confirmed set of pages the project owner read and queries they wrote from memory.
+Stage 0's retrieval gate failed on provisional data (hybrid hit@5 9/13; dense-only 10/13). The project owner explicitly waived that gate to proceed with implementation. The evidence remains recorded in [the Stage 0 report](docs/stage-0-report.md); it is not represented as a pass.
 
-On the available provisional data:
+Stage 1 provides a Firefox MV2 development scaffold, versioned IndexedDB schema, settings store, typed Zod messaging, an in-memory logger, and a resumable job queue. The current content script writes a temporary title/URL stub for pages it runs on. It does not implement the Stage 2 dwell gate or production privacy controls and is for development use only.
 
-- 26 of 30 candidate web pages were extracted.
-- Hybrid retrieval reached 9/13 hit@5 (MRR 0.6024).
-- Dense-only retrieval reached 10/13 hit@5 (MRR 0.6901).
-- Two of 15 queries had no expected page in the captured corpus.
+## Development setup
 
-The technical retrieval gate therefore fails its current threshold. These measurements do not establish user-query provenance or real-world product quality. See the [Stage 0 report](docs/stage-0-report.md) and [findings](docs/findings.md) for methods, other spike results, and remaining validation.
+Requirements: Node.js 22 or newer and npm. Dependencies are exact-pinned in `package.json` and `package-lock.json`.
 
-## What this repository contains
+```sh
+npm ci
+npm run dev
+```
+
+`npm run dev` starts WXT's Firefox MV2 development build. To build without launching a browser:
+
+```sh
+npm run build
+```
+
+The temporary debug page is packaged as `debug.html`. In Firefox's `about:debugging`, inspect the Mnemos background page and evaluate `browser.runtime.getURL("debug.html")` to get the page URL. It lists the stored stub documents. This page is scheduled for removal in Stage 4.
+
+Run the Stage 1 checks with:
+
+```sh
+npm run check
+```
+
+This runs ESLint, TypeScript checking, Vitest, the Firefox MV2 build, and `web-ext lint`. The WXT build generates `.wxt/`; do not commit that directory.
+
+Fetch the pinned embedding model only when a later local embedding experiment needs it:
+
+```sh
+npm run fetch:model
+```
+
+The model is written under `public/models/` and ignored by Git. The extension does not fetch model files at runtime.
+
+## Repository contents
 
 - `prd/` — product requirements and staged delivery plan.
-- `docs/` — validation reports, findings, market-check template, and architecture decision records.
-- `spikes/retrieval/` — Python web-page extraction and retrieval evaluation harness.
-- `spikes/embed-ext/` — disposable Firefox extension experiment for local embeddings.
-- `spikes/pdf-fetch/` — Node PDF parsing experiment and a separate Firefox background-fetch extension spike.
-- `spikes/youtube/` — YouTube metadata/chapter extraction experiments and tests.
-- `AGENTS.md` — repository-specific implementation guidance.
-
-The spike folders are experiments, not production components. In particular, the core extension scaffold and user-facing UI have not been built.
+- `docs/` — stage plans and reports, findings, market notes, permissions, and architecture decisions.
+- `src/core/` — Stage 1 foundations for browser APIs, messaging, persistence, settings, jobs, logging, and flags.
+- `entrypoints/` — WXT background, content script, and temporary debug page.
+- `spikes/` — disposable Stage 0 experiments.
+- `tests/` — Stage 1 unit tests.
 
 ## Privacy and test data
 
-The product goal is local-first processing; production privacy behavior has not yet been implemented or audited. The retrieval corpus consists of locally fetched webpage text and is deliberately excluded from Git. Downloaded model weights, build output, dependency directories, and generated results are excluded as well. The checked-in test manifests and query mappings are provisional and must not be interpreted as personal browsing history.
+The production privacy behavior is not complete. The Stage 1 development content script stores only a stub record with page title and URL, but it runs on matching HTTP/HTTPS pages in the development extension. Do not use this scaffold as a released extension. Stage 2 adds dwell gating and privacy filters; later stages add pause, deletion, export, and auditing.
 
-## Running the spike checks
-
-Use Node.js and Python versions listed in the [Stage 0 report](docs/stage-0-report.md). Each spike has an isolated dependency manifest and lockfile.
-
-```sh
-# Retrieval evaluator tests (after installing spikes/retrieval/requirements.txt)
-.venv/bin/python -m unittest discover -s spikes/retrieval -p 'test_*.py'
-
-# YouTube extraction tests
-npm --prefix spikes/youtube install
-npm --prefix spikes/youtube test
-
-# Firefox PDF extension spike
-npm --prefix spikes/pdf-fetch/extension ci
-npm --prefix spikes/pdf-fetch/extension test
-npm --prefix spikes/pdf-fetch/extension run compile
-npm --prefix spikes/pdf-fetch/extension run build
-npm --prefix spikes/pdf-fetch/extension run lint:firefox
-```
-
-The embedding spike requires fetching model files for its local-only runtime experiment; see its scripts and the Stage 0 documentation. The full retrieval evaluator also requires the pinned model to be cached, or an explicit `--allow-model-download` option. No production installation command is available yet.
+The checked-in Stage 0 seed URLs and query mappings are provisional and must not be interpreted as personal browsing history. Downloaded model weights, build output, dependencies, generated corpus files, and generated spike results are excluded from Git.
 
 ## Contributing
 
-Work is organized by the stages in `prd/PRD-1-extension.md`. Stage 0's validation gate must be resolved before product implementation begins. Please label measurements from the supplied seed set as provisional and do not add fetched corpus contents, private history, or model weights to commits.
+Work is defined in `prd/PRD-1-extension.md`. Stage 0 remains failed and waived for development work; do not claim its validation gate passed. Keep browser-specific code behind `src/core/browser/`, pin dependencies, and keep all indexed content local.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT; see [LICENSE](LICENSE).
