@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mnemos UI harness</title>
+    <link rel="stylesheet" href="../src/ui/base.css" />
+    <link rel="stylesheet" href="../src/ui/components.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#">Mnemos</a><span>UI harness</span
+      ><select id="state" class="input push" aria-label="Demo state">
+        <option>Results</option>
+        <option>Empty index</option>
+        <option>No results</option>
+        <option>Error</option>
+        <option>Paused</option></select
+      ><button id="theme" class="btn">Switch theme</button>
+    </header>
+    <main class="page">
+      <h1 class="page-title">Search</h1>
+      <section class="statband">
+        <div class="stat">
+          <div class="stat__n">68</div>
+          <div class="stat__l">WEB</div>
+        </div>
+        <div class="stat">
+          <div class="stat__n">66</div>
+          <div class="stat__l">PDFS</div>
+        </div>
+        <div class="stat">
+          <div class="stat__n">66</div>
+          <div class="stat__l">VIDEOS</div>
+        </div>
+        <div class="stat">
+          <div class="stat__n">92%</div>
+          <div class="stat__l">INDEXED</div>
+        </div>
+      </section>
+      <form class="hero-search">
+        <input
+          aria-label="Describe what you remember"
+          placeholder="Describe what you remember"
+        /><button class="btn btn--primary">Search</button>
+      </form>
+      <p id="status" role="status" aria-live="polite">20 results</p>
+      <div id="banner"></div>
+      <ol id="results"></ol>
+    </main>
+    <script type="module" src="harness.js"></script>
+  </body>
+</html>

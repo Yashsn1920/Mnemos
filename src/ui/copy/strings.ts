@@ -1,0 +1,17 @@
+export const copy = {
+  searchPlaceholder: "Describe what you remember",
+  emptyQuery: "Try describing the topic, not the title.",
+  nothingMatches: "Nothing matches yet",
+  noResults: "Try fewer words or the main idea.",
+  nothingSaved: "Nothing saved yet",
+  nothingSavedBody: "Read as usual, or start with the tabs you have open.",
+  paused: "Capture is paused. Nothing you read is being saved.",
+  resume: "Resume capture",
+  searching: "Searching",
+  serviceError: "Search didn't finish",
+  serviceErrorBody: "Something failed inside the extension. Try again.",
+  forget: "Forget",
+  deleteEverything: "Delete everything",
+  export: "Export everything",
+  saved: "Saved",
+} as const;

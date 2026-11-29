@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mnemos design tokens</title>
+    <link rel="stylesheet" href="../src/ui/base.css" />
+    <link rel="stylesheet" href="../src/ui/components.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#">Mnemos</a><span>Design tokens</span
+      ><button class="btn push" id="theme">Switch theme</button>
+    </header>
+    <main class="page">
+      <h1 class="page-title">Design tokens</h1>
+      <section class="card">
+        <h2>Colours</h2>
+        <div class="swatches" id="swatches"></div>
+      </section>
+      <section class="card">
+        <h2>Type scale</h2>
+        <h1 class="page-title">Display heading</h1>
+        <p>Space Grotesk body text for reading and settings.</p>
+        <p class="label">STRUCTURAL LABEL</p>
+        <p class="result-meta">MONOSPACE DATA · 12:31 · 2026-11-28</p>
+      </section>
+      <section class="card">
+        <h2>Components</h2>
+        <div class="toolbar">
+          <button class="btn btn--primary">Primary action</button
+          ><button class="btn">Secondary action</button
+          ><span class="badge badge--web">WEB</span
+          ><span class="badge badge--pdf">PDF</span
+          ><span class="badge badge--video">VIDEO</span
+          ><span class="pill">CAPTURING</span>
+        </div>
+        <div class="statband">
+          <div class="stat">
+            <div class="stat__n">128</div>
+            <div class="stat__l">WEB</div>
+          </div>
+          <div class="stat">
+            <div class="stat__n">41</div>
+            <div class="stat__l">PDFS</div>
+          </div>
+          <div class="stat">
+            <div class="stat__n">63</div>
+            <div class="stat__l">VIDEOS</div>
+          </div>
+          <div class="stat">
+            <div class="stat__n">92%</div>
+            <div class="stat__l">INDEXED</div>
+          </div>
+        </div>
+        <article class="card result">
+          <span class="locator">PAGE 14</span
+          ><span class="badge badge--pdf">PDF</span>
+          <h2>Passage-first result card</h2>
+          <p>
+            A sample passage that shows how the result surface is structured.
+          </p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="tokens.js"></script>
+  </body>
+</html>

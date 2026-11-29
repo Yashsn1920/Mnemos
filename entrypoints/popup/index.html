@@ -6,13 +6,73 @@
     <title>Mnemos</title>
   </head>
   <body>
-    <main>
-      <h1>Mnemos</h1>
-      <p id="stats" role="status">Loading…</p>
-      <label><input id="paused" type="checkbox" /> Pause capture</label>
-      <button id="index-tabs" type="button">Index open tabs</button>
-      <p><a href="search.html" target="_blank">Open search</a></p>
-      <p><a href="options.html" target="_blank">Options</a></p>
+    <header class="app-header">
+      <a class="brand" href="search.html" target="_blank" data-testid="popup-1"
+        >Mnemos</a
+      ><span id="pill" class="pill push">CAPTURING</span>
+    </header>
+    <main class="popup">
+      <section class="card">
+        <h1>Capture</h1>
+        <label class="toggle"
+          ><input
+            id="paused"
+            data-testid="capture-pause-toggle"
+            type="checkbox"
+          /><span>Pause capture</span></label
+        >
+        <p id="capture-state" class="status-line" role="status"></p>
+      </section>
+      <section
+        id="stats"
+        class="statband"
+        aria-label="Memory counter"
+      ></section>
+      <form
+        id="quick-search"
+        data-testid="quick-search-form"
+        class="hero-search"
+      >
+        <label class="skip" for="query">Describe what you remember</label
+        ><input
+          id="query"
+          data-testid="search-query"
+          maxlength="500"
+          placeholder="Describe what you remember"
+        /><button
+          class="btn btn--primary"
+          type="submit"
+          data-testid="quick-search-submit"
+        >
+          Go
+        </button>
+      </form>
+      <p
+        id="status"
+        data-testid="status-live-region"
+        class="status-line"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <section class="toolbar">
+        <button
+          id="index-tabs"
+          data-testid="index-open-tabs"
+          class="btn"
+          type="button"
+        >
+          Index open tabs</button
+        ><a class="btn" href="search.html" target="_blank" data-testid="popup-2"
+          >Open search page</a
+        >
+      </section>
+      <a
+        class="settings-link"
+        href="options.html"
+        target="_blank"
+        data-testid="popup-3"
+        >Settings</a
+      >
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

@@ -1,0 +1,113 @@
+:root {
+  --ink: #0b0b0b;
+  --band: #0b0f12;
+  --paper: #f2f2f1;
+  --paper-tint: #f4f7f9;
+  --canvas: #e2e7ef;
+  --dot: #c9d0db;
+  --cyan: #01e5f7;
+  --cyan-tint: #b5f2f8;
+  --yellow: #f6e902;
+  --green: #03fb47;
+  --magenta: #f605cc;
+  --muted: #585f6d;
+  --band-label: #cdd0d6;
+  --on-accent: #0b0b0b;
+  --text: var(--ink);
+  --border: var(--ink);
+  --on-ink: #f2f2f1;
+  --surface: var(--paper);
+  --shadow-hero: var(--ink);
+  --shadow-card-rest: var(--ink);
+  --shadow-card-hover: var(--ink);
+  --font-display: Impact, "Arial Black", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --font-body: system-ui, sans-serif;
+  --fs-title: 44px;
+  --fs-h2: 24px;
+  --fs-h3: 18px;
+  --fs-stat: 40px;
+  --fs-body: 16px;
+  --fs-label: 12px;
+  --fs-data: 13px;
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --bw: 3px;
+  --bw-lg: 4px;
+  --radius: 0px;
+  --shadow-card: 10px 10px 0 var(--shadow-card-rest);
+  --shadow-card-up: 12px 12px 0 var(--shadow-card-hover);
+  --shadow-btn: 5px 5px 0 var(--ink);
+  --shadow-popup: 6px 6px 0 var(--ink);
+  --press: 80ms ease-out;
+  --lift: 100ms ease-out;
+  --reveal: 140ms ease-out;
+  color-scheme: light;
+}
+:root[data-theme="night"] {
+  --text: #f2f2f1;
+  --border: #f2f2f1;
+  --canvas: #0b0f12;
+  --dot: #1b232b;
+  --surface: #141a20;
+  --paper: #141a20;
+  --paper-tint: #161d24;
+  --muted: #a7b0bc;
+  --shadow-hero: #f2f2f1;
+  --shadow-card-rest: #3a4654;
+  --shadow-card-hover: var(--cyan);
+  --on-ink: #f2f2f1;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="night"]) {
+    --text: #f2f2f1;
+    --border: #f2f2f1;
+    --canvas: #0b0f12;
+    --dot: #1b232b;
+    --surface: #141a20;
+    --paper: #141a20;
+    --paper-tint: #161d24;
+    --muted: #a7b0bc;
+    --shadow-hero: #f2f2f1;
+    --shadow-card-rest: #3a4654;
+    --shadow-card-hover: var(--cyan);
+    --on-ink: #f2f2f1;
+    color-scheme: dark;
+  }
+}
+@font-face {
+  font-family: "Archivo Black";
+  src: url("../../public/fonts/archivo-black-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("../../public/fonts/space-mono-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Mono";
+  src: url("../../public/fonts/space-mono-700-latin.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../../public/fonts/space-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+:root {
+  --font-display: "Archivo Black", Impact, "Arial Black", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+}

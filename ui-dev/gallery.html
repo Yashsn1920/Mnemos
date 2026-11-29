@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mnemos component gallery</title>
+    <link rel="stylesheet" href="../src/ui/base.css" />
+    <link rel="stylesheet" href="../src/ui/components.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="#">Mnemos</a><span>Component gallery</span
+      ><button id="theme" class="btn push">Switch theme</button>
+    </header>
+    <main class="page">
+      <h1 class="page-title">Component gallery</h1>
+      <section class="card">
+        <h2>Buttons</h2>
+        <button class="btn btn--primary">Primary</button>
+        <button class="btn">Secondary</button>
+        <button class="btn btn--danger">Danger</button>
+        <button class="btn" disabled>Disabled</button>
+      </section>
+      <section class="card">
+        <h2>Badges and states</h2>
+        <span class="badge badge--web">WEB</span>
+        <span class="badge badge--pdf">PDF</span>
+        <span class="badge badge--video">VIDEO</span>
+        <span class="pill">CAPTURING</span>
+        <span class="pill pill--paused">PAUSED</span>
+      </section>
+      <section class="card">
+        <h2>Search field</h2>
+        <div class="hero-search">
+          <input
+            aria-label="Describe what you remember"
+            placeholder="Describe what you remember"
+          /><button class="btn btn--primary">Search</button>
+        </div>
+        <div class="toolbar">
+          <button class="chip" aria-pressed="true">ALL</button
+          ><button class="chip" aria-pressed="false">WEB</button
+          ><button class="chip" aria-pressed="false">PDF</button
+          ><button class="chip" aria-pressed="false">VIDEO</button>
+        </div>
+      </section>
+      <section class="statband">
+        <div class="stat">
+          <div class="stat__n">1,284</div>
+          <div class="stat__l">WEB</div>
+        </div>
+        <div class="stat">
+          <div class="stat__n">41</div>
+          <div class="stat__l">PDFS</div>
+        </div>
+        <div class="stat">
+          <div class="stat__n">63</div>
+          <div class="stat__l">VIDEOS</div>
+        </div>
+        <div class="stat">
+          <div class="stat__n">92%</div>
+          <div class="stat__l">INDEXED</div>
+        </div>
+      </section>
+      <article class="card result">
+        <span class="locator">PASSAGE</span
+        ><span class="badge badge--web">WEB</span>
+        <h2>Result card title wraps over long lengths</h2>
+        <p>
+          A sample passage from the mock data, with query terms shown as a
+          distinct mark.
+        </p>
+        <mark>matching words</mark>
+      </article>
+      <div class="empty">
+        Nothing matches yet<br />Try fewer words or the main idea.
+      </div>
+      <div class="notice">Still indexing. Results may be incomplete.</div>
+      <section class="card">
+        <label class="label">Example field</label
+        ><input
+          class="input"
+          value="sample.example.org"
+          aria-label="Example field"
+        />
+      </section>
+    </main>
+    <script type="module">
+      document.querySelector("#theme").addEventListener("click", () => {
+        document.documentElement.dataset.theme =
+          document.documentElement.dataset.theme === "night"
+            ? "light"
+            : "night";
+      });
+    </script>
+  </body>
+</html>

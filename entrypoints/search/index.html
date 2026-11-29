@@ -6,18 +6,63 @@
     <title>Search Mnemos</title>
   </head>
   <body>
-    <main>
-      <h1>Search Mnemos</h1>
-      <form id="search-form">
-        <label for="query">Describe what you remember</label
-        ><input id="query" name="query" maxlength="500" required /><button
+    <a class="skip" href="#main" data-testid="search-1">Skip to search</a>
+    <header class="app-header">
+      <a
+        class="brand"
+        href="search.html"
+        aria-label="Mnemos search"
+        data-testid="search-2"
+        >Mnemos</a
+      >
+      <nav class="nav" aria-label="Main navigation">
+        <a href="search.html" aria-current="page" data-testid="search-3"
+          >Search</a
+        ><a href="options.html" data-testid="search-4">Settings</a>
+      </nav>
+      <span id="capture-pill" class="pill push">CAPTURING</span>
+    </header>
+    <main id="main" class="page">
+      <div id="banner"></div>
+      <section
+        id="stats"
+        class="statband"
+        aria-label="Memory counter"
+      ></section>
+      <form
+        id="search-form"
+        data-testid="search-form"
+        class="hero-search"
+        role="search"
+      >
+        <label class="skip" for="query">Describe what you remember</label
+        ><input
+          id="query"
+          data-testid="search-query"
+          name="query"
+          maxlength="500"
+          placeholder="Describe what you remember"
+          autocomplete="off"
+        /><button
+          class="btn btn--primary"
           type="submit"
+          data-testid="search-submit"
         >
           Search
         </button>
       </form>
-      <p id="status" role="status"></p>
-      <ol id="results"></ol>
+      <p id="hint" class="status-line">
+        Try describing the topic, not the title.
+      </p>
+      <p
+        id="status"
+        data-testid="status-live-region"
+        class="status-line"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <ol id="results" aria-label="Search results"></ol>
+      <footer class="footer">Mnemos · Version 0.1.0</footer>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

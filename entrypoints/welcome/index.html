@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to Mnemos</title>
+  </head>
+  <body>
+    <header class="app-header">
+      <a class="brand" href="search.html" data-testid="welcome-1">Mnemos</a>
+    </header>
+    <main class="page welcome">
+      <h1 class="page-title">Find what you read.</h1>
+      <section class="card step">
+        <span class="step-number">1</span>
+        <div>
+          <h2>Read as usual</h2>
+          <p>Captured content is stored in local IndexedDB.</p>
+        </div>
+      </section>
+      <section class="card step">
+        <span class="step-number">2</span>
+        <div>
+          <h2>Start with what is open now</h2>
+          <p>Save supported pages in your open tabs to search later.</p>
+          <button
+            id="index-tabs"
+            data-testid="index-open-tabs"
+            class="btn btn--primary"
+            type="button"
+          >
+            Index my open tabs
+          </button>
+          <p
+            id="status"
+            data-testid="status-live-region"
+            class="status-line"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </div>
+      </section>
+      <section class="card step">
+        <span class="step-number">3</span>
+        <div>
+          <h2>Search by what you remember</h2>
+          <form id="search" data-testid="welcome-search">
+            <input
+              class="input"
+              maxlength="500"
+              placeholder="Describe what you remember"
+              aria-label="Describe what you remember"
+              data-testid="welcome-2"
+            /><button class="btn btn--primary" data-testid="welcome-3">
+              Search
+            </button>
+          </form>
+        </div>
+      </section>
+      <section class="statband trust">
+        <p>Mnemos stores captured content in local IndexedDB.</p>
+        <p>Capture can be paused globally.</p>
+      </section>
+      <a href="search.html" data-testid="welcome-4">Skip and open search</a>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -3,21 +3,180 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mnemos options</title>
+    <title>Mnemos settings</title>
   </head>
   <body>
-    <main>
-      <h1>Mnemos options</h1>
-      <form id="blocklist-form">
-        <label for="host">Blocked host</label
-        ><input id="host" maxlength="253" required /><button type="submit">
-          Add host
-        </button>
-      </form>
-      <ul id="blocklist"></ul>
-      <button id="export" type="button">Export data</button>
-      <button id="delete-all" type="button">Delete all data</button>
-      <p id="status" role="status"></p>
+    <header class="app-header">
+      <a class="brand" href="search.html" data-testid="options-1">Mnemos</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="search.html" data-testid="options-2">Search</a
+        ><a href="options.html" aria-current="page" data-testid="options-3"
+          >Settings</a
+        >
+      </nav>
+      <span id="capture-pill" class="pill push">CAPTURING</span>
+    </header>
+    <main class="page">
+      <h1 class="page-title">Settings</h1>
+      <p
+        id="status"
+        data-testid="status-live-region"
+        class="status-line"
+        role="status"
+        aria-live="polite"
+      ></p>
+      <div class="layout">
+        <nav class="section-index" aria-label="Settings sections">
+          <a href="#capture" data-testid="options-4">Capture</a
+          ><a href="#blocklist" data-testid="options-5">Blocklist</a
+          ><a href="#data" data-testid="options-6">Data</a
+          ><a href="#appearance" data-testid="options-7">Appearance</a
+          ><a href="#about" data-testid="options-8">About</a>
+        </nav>
+        <div>
+          <section id="capture" class="card section">
+            <h2>
+              <span class="section-icon" aria-hidden="true">◷</span>Capture
+            </h2>
+            <p>Choose when pages are saved.</p>
+            <form
+              id="capture-form"
+              data-testid="capture-settings"
+              class="form-grid"
+            >
+              <label
+                ><span class="label">Minimum time on page (seconds)</span
+                ><input
+                  class="input"
+                  name="minDwellSeconds"
+                  type="number"
+                  min="10"
+                  max="120"
+                  step="1"
+                  required
+                  data-testid="options-9" /></label
+              ><label
+                ><span class="label">Minimum words</span
+                ><input
+                  class="input"
+                  name="minWords"
+                  type="number"
+                  min="100"
+                  max="2000"
+                  step="1"
+                  required
+                  data-testid="options-10" /></label
+              ><label
+                ><span class="label">Minimum scroll (percent)</span
+                ><input
+                  class="input"
+                  name="minScrollPercent"
+                  type="number"
+                  min="0"
+                  max="50"
+                  step="1"
+                  required
+                  data-testid="options-11"
+              /></label>
+            </form>
+            <p>
+              Web pages are supported. PDF and video capture settings will
+              appear when those controls are available.
+            </p>
+          </section>
+          <section id="blocklist" class="card section">
+            <h2>
+              <span class="section-icon" aria-hidden="true">⊘</span>Blocklist
+            </h2>
+            <p>Sites on this list are not saved.</p>
+            <form id="blocklist-form" data-testid="blocklist-form">
+              <label class="label" for="host">Website host</label>
+              <div class="toolbar">
+                <input
+                  class="input"
+                  id="host"
+                  data-testid="blocklist-host"
+                  maxlength="253"
+                  placeholder="example.com"
+                  required
+                /><button
+                  class="btn btn--primary"
+                  type="submit"
+                  data-testid="options-12"
+                >
+                  Add site
+                </button>
+              </div>
+              <p
+                id="blocklist-error"
+                class="status-line"
+                aria-live="polite"
+              ></p>
+            </form>
+            <div id="blocklist-table"></div>
+            <button
+              id="reset-blocklist"
+              data-testid="reset-blocklist"
+              class="btn"
+              type="button"
+            >
+              Reset your list
+            </button>
+          </section>
+          <section id="data" class="card section">
+            <h2><span class="section-icon" aria-hidden="true">▤</span>Data</h2>
+            <p id="data-count"></p>
+            <div class="toolbar">
+              <button
+                id="export"
+                data-testid="export-data"
+                class="btn btn--primary"
+                type="button"
+              >
+                Export everything
+              </button>
+            </div>
+            <section class="danger-zone">
+              <h2>Delete all saved data</h2>
+              <div>
+                <p>
+                  This removes every saved page, PDF and video from this device.
+                  It cannot be undone.
+                </p>
+                <button
+                  id="delete-all"
+                  data-testid="delete-all"
+                  class="btn btn--danger"
+                  type="button"
+                >
+                  Delete everything
+                </button>
+              </div>
+            </section>
+          </section>
+          <section id="appearance" class="card section">
+            <h2>
+              <span class="section-icon" aria-hidden="true">◐</span>Appearance
+            </h2>
+            <label class="label" for="theme">Theme</label
+            ><select class="input" id="theme" data-testid="theme-select">
+              <option value="auto">Auto</option>
+              <option value="light">Light</option>
+              <option value="night">Night</option>
+            </select>
+          </section>
+          <section id="about" class="card section">
+            <h2><span class="section-icon" aria-hidden="true">i</span>About</h2>
+            <p>
+              Mnemos stores captured content in local IndexedDB. It finds saved
+              passages; it does not generate answers or summaries. Capture can
+              be paused globally.
+            </p>
+            <p>Version 0.1.0</p>
+          </section>
+        </div>
+      </div>
+      <footer class="footer">Mnemos · Version 0.1.0</footer>
     </main>
     <script type="module" src="./main.ts"></script>
   </body>

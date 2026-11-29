@@ -1,0 +1,48 @@
+@import "./tokens.css";
+* {
+  box-sizing: border-box;
+}
+html {
+  min-width: 320px;
+  background: var(--canvas);
+  color: var(--text);
+}
+body {
+  margin: 0;
+  font: 400 var(--fs-body) / 1.55 var(--font-body);
+  background-color: var(--canvas);
+  background-image: radial-gradient(var(--dot) 1.5px, transparent 1.6px);
+  background-size: 40px 40px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+a,
+input,
+select {
+  border-radius: 0;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--cyan);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
