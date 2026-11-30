@@ -24,6 +24,18 @@ The fetcher's word count uses `re.findall(r"\w+", text)` (single backslash raw r
 
 The evaluator emits one JSON object per query followed by one summary object. Expected-source fragments must each resolve to exactly one `urls.txt` entry. Corpus absence is listed per query; queries without an indexed expected page are reported but excluded from scored metrics. MRR is calculated over the complete page ranking, not truncated to hit@5.
 
+## Local tuning runner
+
+`tune.py` runs the E0 baselines and the E1-E5 fusion, page-vector, aggregation, query-cleaning, and chunking experiments. It accepts JSON arrays or JSONL queries. Each query uses `text` (or `query`) and `expected`/`expected_ids`, containing corpus IDs or exact URLs. The existing provisional `queries.json` format is also accepted. Corpus JSON files need `title`, `text`, and optionally `id`, `url`, `description`, and `headings`.
+
+The runner loads only the immutable model revision already present in the local Hugging Face cache. It does not enable model downloads and does not call an AI API. Results are written to a local CSV (default `spikes/retrieval/results.csv`); choose another `--output` path for personal data. Keep personal corpus/query files local and uncommitted. A cache miss exits with an error; it never attempts a network fallback.
+
+```sh
+.venv/bin/python spikes/retrieval/tune.py --queries /path/to/dev.jsonl --corpus /path/to/corpus --output /path/to/results.csv
+```
+
+The bootstrap interval compares each experiment to dense-only on the same query order. This runner does not create or infer query labels, split a user's dev set, or access a test set. Treat outputs on the checked-in provisional inputs as diagnostic evidence only.
+
 Tuning controls are `--chunk-size` (default 180), `--overlap` (40), and `--rrf-k` (60). The pipeline prefixes titles to chunks, embeds chunks with normalized vectors, applies the PRD query prefix to dense queries, tokenizes BM25 with lowercased `\w+`, ranks each page by its best chunk score, and fuses the top 50 pages from each system using RRF.
 
 Run the focused checks without network access:

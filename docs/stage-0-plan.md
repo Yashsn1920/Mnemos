@@ -1,5 +1,24 @@
 # Stage 0 plan
 
+## Retrieval tuning follow-up (2026-11-30)
+
+### Goal
+
+Add a local-only, repeatable experiment runner for E1-E5 from the retrieval tuning guide, using the already pinned/cached embedding model and user-supplied corpus/query files. Do not change production ranking from provisional measurements.
+
+### Assumptions
+
+- The checked-in seed corpus and query mappings remain provisional and are not a substitute for the user's reading history or memory-written query sets.
+- The runner must never fetch model files or contact an external AI API; it only loads the pinned model from the local cache.
+- No personal browser history or query text is collected, generated, or committed.
+- BM25 uses existing pinned dependencies; no new package is needed for E1-E5.
+
+### Risks
+
+- A cache miss must fail clearly without attempting a download.
+- Small provisional query sets produce noisy results; experiment output is diagnostic only until the guide's dev/cross-check/test protocol is met.
+- Page-vector and chunking experiments can increase local CPU and memory use.
+
 ## Continuation (2026-11-28)
 
 ### Goal

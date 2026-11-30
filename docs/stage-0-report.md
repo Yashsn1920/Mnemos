@@ -102,6 +102,22 @@ Do not proceed to Stage 1 until the PRD's gate is resolved. Required user-owned 
 3. Firefox/Zen text-fragment behavior and any target-browser checks not covered by the remaining spike work.
 4. An explicit human go/no-go based on the completed report.
 
+## Demo-only rerun (2026-11-30)
+
+Using the existing Stage 0 seed input sets as demo data, the local rerun reproduced the same retrieval result: the 26-page corpus scored hybrid hit@5 9/13 and MRR 0.6023776223776224; dense-only scored 10/13 and 0.6900726724256135; BM25-only scored 7/13 and 0.5837878787878789. The technical gate remains failed and acceptance remains unvalidated because the data is provisional rather than Yash's confirmed reading history and memory-written queries.
+
+Additional demo reruns passed: the repository unit suite has 14 test files / 32 tests passing, and the YouTube spike has 6/6 tests passing. The PDF fixture run extracted text from 10 of 13 text/edge fixtures (including 297-page and 15-page documents); it also confirmed one 403, one redirect to HTML, one 404 pair, one DNS/fetch error, and one scanned/no-text PDF. The embedding spike compiled and built an MV2 Firefox demo with bundled WASM/model assets; `web-ext lint` reported 0 errors and 5 existing warnings.
+
+This rerun is evidence about the demo pipeline only. It does not satisfy T0.1 acceptance, target-browser runtime verification, or T0.6 human market checks.
+
+## Retrieval-tuning guide follow-up (2026-11-30)
+
+Added `spikes/retrieval/tune.py`, a local-only E0/E1-E5 runner that accepts user-supplied JSON/JSONL query sets and corpus folders, emits retrieval metrics and paired-bootstrap MRR deltas, and writes a local CSV. It loads only the pinned model revision from the existing cache; model download is disabled. No external AI API or model service is used. No browser-history export, user query authoring, or personal data was performed.
+
+A diagnostic run on the existing provisional inputs evaluated 24 pages (the runner omits pages below 50 words) and 12 scorable queries. Dense-only reached MRR 0.7438 and hit@5 10/12. The strongest tested E1-E5 variant was no-title-prefix chunking at MRR 0.7845 (delta +0.0407; paired-bootstrap 95% CI [-0.0095, +0.1288]); its CI includes zero. No candidate meets the guide's adoption rule. This result is not comparable to the earlier 26-page, 13-query run because this runner applies the guide's 50-word page filter, and remains provisional regardless.
+
+The guide's real-history distractor corpus, owner-written 30-query dev set, cross-check split, and one-time 15-query test set are still outstanding. Do not use this smoke run to change production ranking or claim the tuning gate passed. The guide's later E6-E8 steps remain conditional on authentic tuning evidence; no external model/API experiment was run.
+
 ## Continuation verification (2026-11-28)
 
 - Retrieval unit tests: 4 passed.
