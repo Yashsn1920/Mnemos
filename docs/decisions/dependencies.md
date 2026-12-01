@@ -34,3 +34,23 @@ The WASM and companion module are pinned and bundled locally so inference does n
 
 `pdfjs-dist@6.5.438` — Extracts page text and metadata from fetched online PDFs in the bundled PDF worker; published 2026-11-01.
 The worker is copied from the pinned package into the extension and never loaded from a remote URL; OCR remains disabled.
+
+# Website dependencies
+
+`next@16.4.6` — Provides the website's App Router and static export; published 2026-11-09.
+It is exact-pinned and build-time only; the deployed site is static HTML, CSS, and local assets.
+
+`react@19.1.1` and `react-dom@19.1.1` — Render the website pages and interactive components; published 2025-07-28.
+They are exact-pinned build dependencies; post-export scripts remove the unused client runtime.
+
+`lucide-react@0.468.0` — Supplies the small set of icons used by the website; published 2024-12-05.
+Icons are included in the static build, with no external icon service or runtime download.
+
+`tailwindcss@4.3.5` and `@tailwindcss/postcss@4.3.5` — Compile the website's utility styles; published 2026-11-06.
+They run only during the build and are exact-pinned in the website manifest and lockfile.
+
+`@types/node@22.14.0`, `@types/react@19.1.16`, and `@types/react-dom@19.1.9` — Provide TypeScript declarations for the website's runtime and UI libraries; published 2025-04-02, 2025-09-30, and 2025-08-28.
+They are development-only type packages and introduce no runtime code.
+
+`typescript@5.8.3` — Type-checks the static website's TypeScript sources; published 2025-04-05.
+It is development-only, exact-pinned, and shared with the extension's strict TypeScript configuration.

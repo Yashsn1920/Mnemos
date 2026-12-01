@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://TODO-owner.example/sitemap.xml

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#E2E7EF"/>
+  <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#C9D0DB"/></pattern>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+  <rect x="68" y="65" width="1064" height="500" fill="#F2F2F1" stroke="#0B0B0B" stroke-width="5"/>
+  <rect x="82" y="79" width="1036" height="472" fill="none" stroke="#0B0B0B" stroke-width="2"/>
+  <rect x="112" y="108" width="276" height="80" fill="#01E5F7" stroke="#0B0B0B" stroke-width="4"/>
+  <text x="136" y="164" font-family="Arial Black,Arial,sans-serif" font-size="54" font-weight="900" fill="#0B0B0B">Mnemos</text>
+  <rect x="107" y="236" width="12" height="178" fill="#01E5F7"/>
+  <text x="150" y="299" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="-2" fill="#0B0B0B">Find that thing you read.</text>
+  <text x="150" y="375" font-family="Arial,sans-serif" font-size="62" font-weight="900" letter-spacing="-2" fill="#0B0B0B">By what it was about.</text>
+  <rect x="150" y="445" width="284" height="58" fill="#F6E902" stroke="#0B0B0B" stroke-width="3"/>
+  <text x="170" y="482" font-family="monospace" font-size="20" font-weight="700" fill="#0B0B0B">FREE · LOCAL · NO ACCOUNT</text>
+  <rect x="918" y="452" width="160" height="54" fill="#03FB47" stroke="#0B0B0B" stroke-width="3" transform="rotate(-4 918 452)"/>
+  <text x="940" y="486" font-family="monospace" font-size="17" font-weight="700" fill="#0B0B0B" transform="rotate(-4 940 486)">LOCAL ONLY</text>
+</svg>

@@ -54,10 +54,23 @@ npm run fetch:model
 
 The model is written under `public/models/` and ignored by Git. `npm run build` copies the pinned ONNX WASM assets from the installed dependency into `public/onnxruntime/`. The extension does not fetch model or runtime files from the network.
 
+### Website
+
+The static marketing website lives in [User_ui/](User_ui/). It is a separate Next.js project; run it from that directory:
+
+```sh
+cd User_ui
+npm ci
+npm run dev
+```
+
+Create and preview the static export with `npm run build` and `npm run preview`. The website has no analytics or third-party runtime scripts. Its release links, production domain, and contact details are still placeholders; download actions remain disabled until release URLs are configured. See [the website README](User_ui/README.md) for the remaining launch TODOs.
+
 ## Repository contents
 
 - `prd/` — product requirements and staged delivery plan.
 - `docs/` — core and UI stage plans/reports, findings, market notes, permissions, accessibility evidence, and architecture decisions.
+- `User_ui/` — static marketing website, install and privacy pages, local assets, and screenshots.
 - `src/core/` — browser APIs, capture, search, embeddings, persistence, settings, jobs, privacy controls, logging, and flags.
 - `src/ui/` — shared UI styles, tokens, and copy.
 - `entrypoints/` — WXT background and content script, Search, Popup, Options, and Welcome pages.
