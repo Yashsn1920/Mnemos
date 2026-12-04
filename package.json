@@ -7,6 +7,7 @@
     "dev": "wxt -b firefox --mv2",
     "prebuild": "node scripts/copy-onnx-assets.mjs",
     "build": "wxt build -b firefox --mv2",
+    "package:extension": "npm run build && web-ext build --source-dir .output/firefox-mv2 --artifacts-dir next-app/public/downloads --filename mnemos-firefox-unsigned.zip --overwrite-dest",
     "lint": "eslint entrypoints src tests wxt.config.ts --max-warnings 0",
     "format:check": "prettier --check README.md AGENTS.md BUILD.md CHANGELOG.md docs/findings.md docs/market-notes.md docs/stage-0-plan.md docs/stage-0-report.md docs/stage-1-plan.md docs/stage-1-report.md docs/stage-2-plan.md docs/stage-2-report.md docs/stage-3-plan.md docs/stage-3-report.md docs/stage-4-plan.md docs/stage-4-report.md docs/stage-5-plan.md docs/stage-5-report.md docs/stage-6-plan.md docs/stage-6-report.md docs/stage-7-plan.md docs/stage-7-report.md docs/stage-8-plan.md docs/stage-9-plan.md docs/stage-9-report.md docs/stage-8-report.md docs/ui-contract.md docs/claims-ledger.md docs/permissions.md docs/audits docs/decisions/dependencies.md docs/release entrypoints src tests scripts/fetch-model.mjs scripts/copy-onnx-assets.mjs package.json package-lock.json tsconfig.json vitest.config.ts wxt.config.ts eslint.config.js .prettierrc.json .github/workflows/ci.yml",
     "pretypecheck": "wxt prepare",

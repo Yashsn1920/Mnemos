@@ -34,3 +34,4 @@ spikes/youtube/results.json
 *.log
 
 /dist/
+/next-app/public/downloads/*.zip
