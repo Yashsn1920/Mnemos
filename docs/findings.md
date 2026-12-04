@@ -29,7 +29,7 @@ All F1-F8 from the PRD §4 remain source facts and are not re-tested in this sta
 - Python CPU CLS-normalized references versus the q8 browser output: 20 texts, 384 dimensions, minimum cosine 0.99604, mean 0.99706 (pass threshold 0.97).
 - 200 synthetic 180-word chunks: 59.33 s, 3.37 chunks/s in the integrated browser test environment. This is just above the 3 chunks/s target; it is not a Firefox/Zen throughput result.
 - Heavy-page scrolling/jank, Firefox/Zen worker behavior, and worker memory remain unmeasured.
-- The generated MV2 manifest contains the candidate CSP `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`. WASM operation under that CSP still needs a target-browser runtime check.
+- The generated MV2 manifest contains the candidate CSP `script-src 'self' 'wasm-unsafe-eval'; object-src 'self'`. At Stage 0, WASM operation under that CSP still needed a target-browser runtime check; the later Zen verification is recorded below.
 
 ## T0.3 PDF spike
 
@@ -73,3 +73,10 @@ All F1-F8 from the PRD §4 remain source facts and are not re-tested in this sta
 - Mozilla documents that `webRequest.onHeadersReceived` supplies response headers when the listener asks for `responseHeaders`; no `webRequestBlocking` permission is needed for passive observation. This supports the Stage 5 content-type detector. [Mozilla onHeadersReceived documentation](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/webRequest/onHeadersReceived).
 - PDF.js documents `getDocument()` returning a loading task with a `promise` and a `destroy()` method. The parser uses this lifecycle with a bundled worker. [PDF.js examples](https://mozilla.github.io/pdf.js/examples/index.html), [PDFDocumentLoadingTask API](https://mozilla.github.io/pdf.js/api/draft/module-pdfjsLib-PDFDocumentLoadingTask.html).
 - The pinned npm versions are `pdfjs-dist@6.5.438` (published 2026-11-01), `@huggingface/transformers@4.3.2` (2026-10-27), and `onnxruntime-web@1.31.1` (2026-10-26), all older than 14 days at selection.
+
+## Stage 2 Zen embedding runtime (2026-12-04)
+
+- Inspection of the pinned Transformers.js 4.3.2 source showed that `env.useWasmCache` defaults on when browser cache or filesystem support is available. With both local `wasmPaths` configured, the cache path converts the ONNX `.mjs` factory to a `blob:` URL. That dynamic import fails under the extension's strict CSP.
+- The embedding worker now disables only Transformers.js WASM factory caching and keeps the `.mjs` and `.wasm` paths on the extension origin. It does not relax CSP or enable remote models.
+- In an isolated Zen 1.24.2b profile, a focused local fixture capture produced one indexed document and four chunks; all four chunk records had vectors. This confirms packaged local-model inference and passage indexing after the fix.
+- The hybrid-search UI query, real-site capture rate, and performance remain unverified. Stage 0 retrieval measurements remain failed and waived; this runtime check does not change them.

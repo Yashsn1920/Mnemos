@@ -1,6 +1,13 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { embeddingClient } from "../../src/core/embed/client";
+import { quantizeVector } from "../../src/core/embed/quantize";
 import { searchLexical } from "../../src/core/search/lexical";
-import { matrixFromChunks, rankDense } from "../../src/core/search/vectors";
+import { searchHybrid } from "../../src/core/search/hybrid";
+import {
+  invalidateVectorMatrix,
+  matrixFromChunks,
+  rankDense,
+} from "../../src/core/search/vectors";
 import { MnemosDatabase } from "../../src/core/storage/database";
 
 describe("search index recovery", () => {
@@ -10,6 +17,8 @@ describe("search index recovery", () => {
     await db.open();
   });
   afterEach(async () => {
+    vi.restoreAllMocks();
+    invalidateVectorMatrix();
     await db.delete();
   });
 
@@ -82,5 +91,56 @@ describe("search index recovery", () => {
         2,
       )[0]?.chunkId,
     ).toBe("a");
+  });
+
+  it("returns a local passage from hybrid lexical and dense retrieval", async () => {
+    const now = Date.now();
+    const vector = quantizeVector(
+      Float32Array.from({ length: 384 }, (_, index) => (index === 0 ? 1 : 0)),
+    );
+    await db.docs.put({
+      id: "fixture-doc",
+      type: "web",
+      url: "http://127.0.0.1:8765/browser-capture.html",
+      canonicalUrl: "http://127.0.0.1:8765/browser-capture.html",
+      title: "Local astronomy fixture",
+      domain: "127.0.0.1",
+      firstSeen: now,
+      lastSeen: now,
+      readSeconds: 30,
+      contentHash: "fixture-hash",
+      chunkCount: 1,
+      status: "indexed",
+    });
+    await db.chunks.put({
+      id: "fixture-chunk",
+      docId: "fixture-doc",
+      ordinal: 0,
+      text: "The northern ridge marks the quiet-sky survey.",
+      embedText:
+        "Local astronomy fixture The northern ridge marks the quiet-sky survey.",
+      locator: { kind: "none" },
+      vec: vector,
+    });
+    const embed = vi
+      .spyOn(embeddingClient, "embed")
+      .mockResolvedValue([
+        Float32Array.from({ length: 384 }, (_, index) => (index === 0 ? 1 : 0)),
+      ]);
+
+    const results = await searchHybrid(
+      "northern ridge quiet-sky survey",
+      20,
+      db,
+    );
+
+    expect(embed).toHaveBeenCalledWith([
+      "Represent this sentence for searching relevant passages: northern ridge quiet-sky survey",
+    ]);
+    expect(results[0]).toMatchObject({
+      title: "Local astronomy fixture",
+      passage: "The northern ridge marks the quiet-sky survey.",
+      url: "http://127.0.0.1:8765/browser-capture.html",
+    });
   });
 });

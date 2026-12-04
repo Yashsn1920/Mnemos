@@ -1,4 +1,5 @@
 import { env, pipeline } from "@huggingface/transformers";
+import { configureOnnxWasm } from "./onnx-config";
 
 env.allowRemoteModels = false;
 env.allowLocalModels = true;
@@ -6,16 +7,7 @@ env.useBrowserCache = false;
 env.localModelPath = new URL("/models/", self.location.href).href;
 if (!env.backends.onnx.wasm)
   throw new Error("ONNX WASM backend is unavailable");
-env.backends.onnx.wasm.wasmPaths = {
-  wasm: new URL(
-    "/onnxruntime/ort-wasm-simd-threaded.jsep.wasm",
-    self.location.href,
-  ).href,
-  mjs: new URL(
-    "/onnxruntime/ort-wasm-simd-threaded.jsep.mjs",
-    self.location.href,
-  ).href,
-};
+configureOnnxWasm(env, env.backends.onnx.wasm, new URL(self.location.href));
 
 interface FeatureExtractor {
   (
