@@ -146,4 +146,34 @@ describe("typed messaging", () => {
       paused: false,
     });
   });
+
+  it("accepts YouTube capture messages from the apex watch host", async () => {
+    const router = createMessageRouter(
+      handlers,
+      "moz-extension://mnemos",
+      "mnemos-id",
+    );
+    const response = await router(
+      {
+        type: "youtube/capture",
+        url: "https://youtube.com/watch?v=abc123",
+        videoId: "abc123",
+        title: "Video title",
+        channel: "Test channel",
+        description: "",
+        chapters: [],
+        strategy: "dom",
+        watchedSeconds: 60,
+      },
+      {
+        id: "mnemos-id",
+        url: "https://youtube.com/watch?v=abc123",
+        tab: { url: "https://youtube.com/watch?v=abc123" },
+      },
+    );
+    expect(response).toEqual({
+      ok: true,
+      data: { accepted: true, docId: "abc123" },
+    });
+  });
 });

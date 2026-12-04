@@ -27,6 +27,7 @@ import { observePdfTabs } from "../src/core/browser/pdf-detection";
 import { queuePdfFetch } from "../src/sources/pdf/jobs";
 import { recordUnsupportedLocalPdf } from "../src/sources/pdf/ingest";
 import { ingestYoutube } from "../src/sources/youtube/ingest";
+import { youtubeWatchVideoId } from "../src/sources/youtube/extract";
 import { database } from "../src/core/storage/database";
 import {
   addRuntimeMessageListener,
@@ -173,12 +174,7 @@ const handlers: HandlerMap = {
     return { accepted, skipped };
   },
   "youtube/capture": async (request, sender) => {
-    const url = new URL(request.url);
-    if (
-      url.hostname !== "www.youtube.com" ||
-      url.pathname !== "/watch" ||
-      url.searchParams.get("v") !== request.videoId
-    )
+    if (youtubeWatchVideoId(request.url) !== request.videoId)
       return { accepted: false, reason: "video-id-mismatch" };
     const settings = await getSettings();
     if (settings.paused) return { accepted: false, reason: "paused" };

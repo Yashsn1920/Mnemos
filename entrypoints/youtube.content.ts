@@ -13,6 +13,10 @@ export default defineContentScript({
     let watchedMilliseconds = 0;
     let lastTick = Date.now();
     let captureStarted = false;
+    let lastPlaybackLogAt = 0;
+    console.info("[Mnemos] YouTube capture script ready", {
+      watchPage: Boolean(videoId),
+    });
 
     const resetForRoute = () => {
       const nextId = readVideoId();
@@ -21,6 +25,10 @@ export default defineContentScript({
       watchedMilliseconds = 0;
       captureStarted = false;
       lastTick = Date.now();
+      lastPlaybackLogAt = 0;
+      console.info("[Mnemos] YouTube route changed", {
+        watchPage: Boolean(videoId),
+      });
     };
     document.addEventListener("yt-navigate-finish", resetForRoute);
     window.setInterval(() => {
@@ -29,14 +37,24 @@ export default defineContentScript({
       const elapsed = Math.max(0, now - lastTick);
       lastTick = now;
       const video = document.querySelector("video");
-      if (video && !video.paused && document.visibilityState === "visible")
+      if (video && !video.paused && document.visibilityState === "visible") {
         watchedMilliseconds += Math.min(elapsed, 1_500);
+        if (videoId && now - lastPlaybackLogAt >= 15_000) {
+          lastPlaybackLogAt = now;
+          console.info("[Mnemos] YouTube playback observed", {
+            watchedSeconds: Math.floor(watchedMilliseconds / 1_000),
+          });
+        }
+      }
       if (!captureStarted && videoId && watchedMilliseconds >= 60_000) {
         captureStarted = true;
+        console.info("[Mnemos] YouTube capture threshold reached");
         void captureVideo(
           videoId,
           Math.floor(watchedMilliseconds / 1_000),
-        ).catch(() => undefined);
+        ).catch((error: unknown) => {
+          console.error("[Mnemos] YouTube capture failed", safeError(error));
+        });
       }
     }, 1_000);
   },
@@ -88,9 +106,13 @@ async function captureVideo(
     !result.ok ||
     location.href !== url ||
     result.value.videoId !== expectedVideoId
-  )
+  ) {
+    console.warn("[Mnemos] YouTube metadata unavailable", {
+      reason: result.ok ? "route-changed" : result.reason,
+    });
     return;
-  await messageClient.send({
+  }
+  const response = await messageClient.send({
     type: "youtube/capture",
     url,
     videoId: result.value.videoId,
@@ -101,6 +123,19 @@ async function captureVideo(
     strategy: result.value.strategy,
     watchedSeconds: Math.max(60, watchedSeconds),
   });
+  if (!response.accepted) {
+    console.warn("[Mnemos] YouTube capture rejected", {
+      reason: response.reason ?? "unknown",
+    });
+    return;
+  }
+  console.info("[Mnemos] YouTube capture accepted", {
+    strategy: result.value.strategy,
+  });
+}
+
+function safeError(error: unknown): string {
+  return error instanceof Error ? error.name : "UnknownError";
 }
 
 async function fetchWatchPage(url: string): Promise<string> {
