@@ -37,3 +37,10 @@ The YouTube capture path now gates on at least 60 seconds of visible video playb
 - The watch-page fetch rejects redirects to avoid requesting a new host; some legitimate YouTube navigation paths may therefore fall back to DOM-only extraction.
 - The 60-second timer uses wall-clock time between one-second polls while playback is active; no video playback-rate correction is applied.
 - Stage 0's recorded fixture results do not substitute for the Stage 6 browser acceptance run.
+
+## YouTube SPA route follow-up (2026-12-04)
+
+- The manual report that web pages captured but YouTube videos did not exposed a route-injection gap: the YouTube content script matched only `/watch*`, so it could not observe a video opened through YouTube's SPA navigation from Home.
+- The script now injects on YouTube's `www` and apex hosts on all paths, while its URL gate still captures only `/watch?v=...`; Shorts remain unsupported. A route-helper regression test covers Home, standard watch URLs, and Shorts.
+- `npm run check` passes with 15 test files / 35 tests; `web-ext lint` reports 0 errors and the same 7 existing dependency/bundle warnings.
+- The updated extension build must be loaded/reloaded in Zen before retesting. Live YouTube playback and indexing remain to be verified; capture still requires at least 60 seconds of visible playback, and captions/transcripts are not captured.

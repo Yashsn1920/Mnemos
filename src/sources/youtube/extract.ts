@@ -17,6 +17,22 @@ export type YoutubeExtraction =
   | { ok: true; value: YoutubeMetadata }
   | { ok: false; reason: string };
 
+export function youtubeWatchVideoId(urlValue: string): string | undefined {
+  let url: URL;
+  try {
+    url = new URL(urlValue);
+  } catch {
+    return undefined;
+  }
+  if (
+    (url.hostname !== "www.youtube.com" && url.hostname !== "youtube.com") ||
+    url.pathname !== "/watch"
+  )
+    return undefined;
+  const videoId = url.searchParams.get("v");
+  return videoId && videoId.length <= 128 ? videoId : undefined;
+}
+
 const videoDetailsSchema = z
   .object({
     videoId: z.string().min(1),

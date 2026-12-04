@@ -2,10 +2,11 @@ import { messageClient } from "../src/core/messaging/client";
 import {
   extractAssignedJson,
   extractYoutube,
+  youtubeWatchVideoId,
 } from "../src/sources/youtube/extract";
 
 export default defineContentScript({
-  matches: ["https://www.youtube.com/watch*"],
+  matches: ["https://www.youtube.com/*", "https://youtube.com/*"],
   runAt: "document_idle",
   main() {
     let videoId = readVideoId();
@@ -42,8 +43,7 @@ export default defineContentScript({
 });
 
 function readVideoId(): string | undefined {
-  if (location.pathname !== "/watch") return undefined;
-  return new URL(location.href).searchParams.get("v") ?? undefined;
+  return youtubeWatchVideoId(location.href);
 }
 
 async function captureVideo(

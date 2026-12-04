@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import {
   extractAssignedJson,
   extractYoutube,
+  youtubeWatchVideoId,
 } from "../../src/sources/youtube/extract";
 
 const fixtures = JSON.parse(
@@ -17,6 +18,27 @@ const fixtures = JSON.parse(
 }>;
 
 describe("YouTube metadata extraction", () => {
+  it("recognizes watch routes reached through YouTube's single-page navigation", () => {
+    expect(youtubeWatchVideoId("https://www.youtube.com/")).toBeUndefined();
+    expect(
+      youtubeWatchVideoId(
+        "https://www.youtube.com/watch?v=abc123&feature=share",
+      ),
+    ).toBe("abc123");
+    expect(youtubeWatchVideoId("https://youtube.com/watch?v=abc123")).toBe(
+      "abc123",
+    );
+    expect(
+      youtubeWatchVideoId("https://www.youtube.com/shorts/abc123"),
+    ).toBeUndefined();
+    expect(
+      youtubeWatchVideoId("https://www.youtube.com/watch?v="),
+    ).toBeUndefined();
+    expect(
+      youtubeWatchVideoId(`https://www.youtube.com/watch?v=${"a".repeat(129)}`),
+    ).toBeUndefined();
+  });
+
   it("accepts matching player data and chapter simpleText/runs forms", () => {
     const result = extractYoutube("https://www.youtube.com/watch?v=abc123", {
       playerData: {
