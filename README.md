@@ -64,7 +64,7 @@ npm ci
 npm run dev
 ```
 
-Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` there to check the site. It has no analytics or third-party runtime scripts. The production domain, social links, release links, and contact details are still placeholders; download actions remain disabled until release URLs are configured. See [the site README](next-app/README.md) for its status and setup. The earlier website implementation remains in [User_ui/](User_ui/) for reference.
+Run `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` there to check the site. It has no analytics or third-party runtime scripts. Its Firefox download builds an unsigned archive for temporary testing; it is not an end-user release. Chromium downloads remain unavailable. Production domain, social links, and contact details are still placeholders. See [the site README](next-app/README.md) for setup. The earlier website implementation remains in [User_ui/](User_ui/) for reference and is not the active design.
 
 ## Repository contents
 

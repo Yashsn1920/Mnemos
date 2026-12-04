@@ -11,6 +11,10 @@ npm ci
 npm run dev
 ```
 
+Both `npm run dev` and `npm run build` first invoke the root `package:extension` command. It creates `public/downloads/mnemos-firefox-unsigned.zip` before Next.js serves or exports the public directory.
+
+The Firefox ZIP is unsigned and intended only for temporary testing through Firefox's `about:debugging` page. It is not a signed end-user install and is not available on Firefox Add-ons (AMO). Chromium and other browser builds are unavailable.
+
 Run the checks and production build with:
 
 ```sh

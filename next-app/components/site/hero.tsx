@@ -10,8 +10,6 @@ import { demoTabs } from "@/lib/demo-data"
 import { downloads } from "@/lib/downloads"
 
 export function Hero() {
-  const knownBrowsers = [...downloads.firefox.testedBrowsers, ...downloads.chromium.testedBrowsers]
-
   return (
     <Section id="top" headingId="hero-title" variant="background" className="hero-pattern">
       <div className="grid items-center gap-10 md:gap-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -37,13 +35,13 @@ export function Hero() {
           <div className="mb-4 flex flex-col gap-3 min-[640px]:flex-row min-[640px]:flex-wrap">
             <DownloadAction
               entry={downloads.firefox}
-              label="Get it for Firefox"
+              label="Download Firefox testing build"
               variant="default"
               className="w-full min-[640px]:w-auto"
             />
             <DownloadAction
               entry={downloads.chromium}
-              label="Get it for Chromium browsers"
+              label="Get Chromium build"
               variant="neutral"
               className="w-full min-[640px]:w-auto"
             />
@@ -53,7 +51,7 @@ export function Hero() {
             className="inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <ArrowDown aria-hidden="true" size={18} strokeWidth={2.5} />
-            <span>Works in {knownBrowsers.join(", ")}. All options ↓</span>
+            <span>Firefox testing build only. All options ↓</span>
           </Link>
         </div>
 

@@ -2,7 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 
 import { demoTabs } from "../lib/demo-data.ts"
-import { browserSupportAnswer, chromiumBrowserNames, downloads, isAvailable } from "../lib/downloads.ts"
+import { browserSupportAnswer, downloads, isAvailable } from "../lib/downloads.ts"
 import { createFaqItems } from "../lib/faq-data.ts"
 import { site } from "../lib/site.ts"
 import { cn } from "../lib/utils.ts"
@@ -13,16 +13,20 @@ test("site config starts without production or community URLs", () => {
   assert.deepEqual(site.links, { github: "", reddit: "", twitter: "" })
 })
 
-test("download entries remain unavailable until both status and URL are live", () => {
-  assert.deepEqual(downloads.firefox.testedBrowsers, ["Firefox", "Zen"])
+test("only the unsigned Firefox testing ZIP is available", () => {
+  assert.deepEqual(downloads.firefox, {
+    url: "/downloads/mnemos-firefox-unsigned.zip",
+    status: "live",
+    testedBrowsers: ["Firefox"],
+  })
   assert.deepEqual(downloads.chromium.testedBrowsers, [])
-  assert.equal(isAvailable(downloads.firefox), false)
+  assert.equal(isAvailable(downloads.firefox), true)
+  assert.equal(isAvailable(downloads.chromium), false)
   assert.equal(isAvailable({ url: "https://store.example.test/addon", status: "soon" }), false)
   assert.equal(isAvailable({ url: "https://store.example.test/addon", status: "live" }), true)
-  assert.equal(chromiumBrowserNames(), "Brave, Edge, Chrome, Vivaldi")
   assert.equal(
     browserSupportAnswer(),
-    "Firefox, Zen, and Chromium-based browsers (Brave, Edge, Chrome, Vivaldi). Not Safari.",
+    "A temporary testing build is available for Firefox only. Zen and Chromium-based browsers are not available yet. Not Safari.",
   )
 })
 

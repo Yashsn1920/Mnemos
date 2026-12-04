@@ -4,7 +4,9 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "predev": "npm --prefix .. run package:extension",
     "dev": "next dev",
+    "prebuild": "npm --prefix .. run package:extension",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

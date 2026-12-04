@@ -16,13 +16,13 @@ export function FinalCta() {
       <div className="mb-5 flex flex-col justify-center gap-3 min-[640px]:flex-row min-[640px]:flex-wrap">
         <DownloadAction
           entry={downloads.firefox}
-          label="Get it for Firefox"
+          label="Download Firefox testing build"
           variant="neutral"
           className="w-full min-[640px]:w-auto"
         />
         <DownloadAction
           entry={downloads.chromium}
-          label="Get it for Chromium browsers"
+          label="Get Chromium build"
           variant="neutral"
           className="w-full min-[640px]:w-auto"
         />
