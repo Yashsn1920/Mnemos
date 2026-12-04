@@ -167,13 +167,58 @@ describe("typed messaging", () => {
       },
       {
         id: "mnemos-id",
-        url: "https://youtube.com/watch?v=abc123",
-        tab: { url: "https://youtube.com/watch?v=abc123" },
+        url: "https://www.youtube.com/watch?v=abc123&feature=share",
+        tab: {
+          url: "https://www.youtube.com/watch?v=abc123&list=PL123&index=2",
+        },
       },
     );
     expect(response).toEqual({
       ok: true,
       data: { accepted: true, docId: "abc123" },
+    });
+  });
+
+  it("rejects YouTube capture requests for a different video or non-watch page", async () => {
+    const router = createMessageRouter(
+      handlers,
+      "moz-extension://mnemos",
+      "mnemos-id",
+    );
+    const sender = {
+      id: "mnemos-id",
+      url: "https://www.youtube.com/watch?v=abc123&feature=share",
+      tab: {
+        url: "https://www.youtube.com/watch?v=abc123&list=PL123&index=2",
+      },
+    };
+    const request = {
+      type: "youtube/capture",
+      url: "https://youtube.com/watch?v=other456",
+      videoId: "other456",
+      title: "Video title",
+      channel: "Test channel",
+      description: "",
+      chapters: [],
+      strategy: "dom",
+      watchedSeconds: 60,
+    };
+
+    await expect(router(request, sender)).resolves.toMatchObject({
+      ok: false,
+      error: { code: "forbidden" },
+    });
+    await expect(
+      router(
+        {
+          ...request,
+          url: "https://youtube.com/",
+        },
+        sender,
+      ),
+    ).resolves.toMatchObject({
+      ok: false,
+      error: { code: "forbidden" },
     });
   });
 });

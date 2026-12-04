@@ -429,10 +429,12 @@ export function createMessageRouter(
       const pageRequest = parsed.data as
         | RequestFor<"page/capture">
         | RequestFor<"youtube/capture">;
+      const youtubeCapture = type === "youtube/capture";
       if (
         !pageUrl ||
-        !samePage(sender.url ?? pageUrl, pageUrl) ||
-        (type !== "page/config" && !samePage(pageRequest.url, pageUrl))
+        !samePage(sender.url ?? pageUrl, pageUrl, youtubeCapture) ||
+        (type !== "page/config" &&
+          !samePage(pageRequest.url, pageUrl, youtubeCapture))
       ) {
         return {
           ok: false,
@@ -461,18 +463,41 @@ export function createMessageRouter(
   };
 }
 
-function samePage(left: string, right: string): boolean {
+function samePage(
+  left: string,
+  right: string,
+  allowSameYoutubeVideo = false,
+): boolean {
   try {
     const a = new URL(left);
     const b = new URL(right);
     a.hash = "";
     b.hash = "";
-    return (
-      (a.protocol === "http:" || a.protocol === "https:") && a.href === b.href
-    );
+    if (
+      (a.protocol === "http:" || a.protocol === "https:") &&
+      a.href === b.href
+    )
+      return true;
+    return allowSameYoutubeVideo && sameYoutubeVideo(a, b);
   } catch {
     return false;
   }
+}
+
+function sameYoutubeVideo(a: URL, b: URL): boolean {
+  const youtubeHosts = new Set(["www.youtube.com", "youtube.com"]);
+  const aVideoId = a.searchParams.get("v");
+  return (
+    a.protocol === "https:" &&
+    b.protocol === "https:" &&
+    youtubeHosts.has(a.hostname) &&
+    youtubeHosts.has(b.hostname) &&
+    a.pathname === "/watch" &&
+    b.pathname === "/watch" &&
+    aVideoId !== null &&
+    aVideoId.length > 0 &&
+    aVideoId === b.searchParams.get("v")
+  );
 }
 
 function getOrigin(value: string): string | undefined {
