@@ -54,3 +54,43 @@ They are development-only type packages and introduce no runtime code.
 
 `typescript@5.8.3` — Type-checks the static website's TypeScript sources; published 2025-04-05.
 It is development-only, exact-pinned, and shared with the extension's strict TypeScript configuration.
+
+## Current marketing site dependencies
+
+These are direct dependencies of `next-app/`. Each version is exact-pinned in its manifest and lockfile, and the publication dates were checked against npm metadata on 2026-12-04.
+
+`@base-ui/react@1.9.0` — Supplies the accessible button primitive used by the site's shared button component; published 2026-10-09.
+It is bundled into the site build and does not load code at runtime.
+
+`class-variance-authority@0.7.1` — Defines the shared button's typed visual variants; published 2024-11-26.
+It is a local build dependency and is not required as a remote service.
+
+`lucide-react@1.76.0` — Provides the site's small set of interface icons; published 2026-11-19.
+Icons are compiled into the site assets without a remote icon service.
+
+`next@16.4.6` — Provides the App Router and build pipeline for the marketing site; published 2026-11-09.
+It is exact-pinned and its production output is built from checked-in source.
+
+`react@19.3.1` and `react-dom@19.3.1` — Render the site's pages and interactive components; both published 2026-10-14.
+They are exact-pinned build dependencies; the site does not call an external rendering service.
+
+`tw-animate-css@1.4.0` — Supplies CSS animation utilities used by the site's stylesheet; published 2025-09-24.
+Its styles are compiled locally and introduce no runtime network requests.
+
+`@tailwindcss/postcss@4.3.5` — Connects Tailwind CSS to the site's PostCSS build; published 2026-11-06.
+It is build-only and transforms the checked-in styles locally.
+
+`@types/node@20.19.43`, `@types/react@19.3.0`, and `@types/react-dom@19.3.0` — Provide TypeScript declarations for the site; published 2026-06-10, 2026-09-09, and 2026-09-09.
+They are development-only type packages and introduce no runtime code.
+
+`eslint@9.39.5` and `eslint-config-next@16.4.6` — Lint the site and apply Next.js rules; published 2026-07-10 and 2026-11-09.
+They are development-only tools and do not ship with the website.
+
+`prettier@3.10.1` and `prettier-plugin-tailwindcss@0.8.1` — Format the site's TypeScript and sort Tailwind classes; published 2026-11-12 and 2026-07-15.
+They are development-only tools and do not ship with the website.
+
+`tailwindcss@4.3.5` — Compiles the site's utility styles; published 2026-11-06.
+It runs only during the local build and does not fetch styles at runtime.
+
+`typescript@5.9.3` — Type-checks the site's strict TypeScript sources; published 2025-09-30.
+It is exact-pinned and development-only.
